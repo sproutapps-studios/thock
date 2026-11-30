@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fbff"/><stop offset="1" stop-color="#c9dcf5"/></linearGradient>
+<radialGradient id="orb" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#9fe8ff"/><stop offset=".45" stop-color="#4aa8ff"/><stop offset="1" stop-color="#2a55e0"/></radialGradient>
+<linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="b30" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="32"/></filter>
+<filter id="b12" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+<clipPath id="c"><rect width="1024" height="1024" rx="229"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<ellipse cx="512" cy="840" rx="250" ry="48" fill="#1b3a8a" opacity=".4" filter="url(#b30)"/>
+<circle cx="512" cy="500" r="330" fill="url(#orb)"/>
+<circle cx="512" cy="500" r="327" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="6"/>
+<ellipse cx="512" cy="330" rx="230" ry="150" fill="url(#gloss)" opacity=".75"/>
+<rect x="392" y="412" width="240" height="210" rx="62" fill="#0b2a8a" opacity=".4" filter="url(#b12)"/>
+<rect x="392" y="388" width="240" height="210" rx="62" fill="url(#cap)"/>
+<rect x="420" y="410" width="184" height="140" rx="42" fill="#4aa8ff" fill-opacity=".25"/>
+<path d="M650 700 C700 650 740 590 756 520" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="10" stroke-linecap="round"/>
+</g>
+</svg>

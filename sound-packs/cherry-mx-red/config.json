@@ -1,0 +1,931 @@
+{
+  "config_version": "2",
+  "id": "cherry-mx-red-linear",
+  "name": "Cherry MX Red (Linear)",
+  "author": "handygaber (Freesound 499773); cut by Mechanify",
+  "description": "Smooth, light linear switches. 32 unique press recordings at 96kHz for high fidelity.",
+  "version": "1.0.0",
+  "definition_method": "multi",
+  "tags": [
+    "Cherry MX",
+    "Red",
+    "Linear",
+    "Mechanical",
+    "Smooth"
+  ],
+  "options": {
+    "recommended_volume": 0.9,
+    "random_pitch": true
+  },
+  "definitions": {
+    "KeyA": {
+      "audio_file": "press-01.wav",
+      "timing": [
+        [
+          0,
+          74.83333333333333
+        ]
+      ]
+    },
+    "KeyB": {
+      "audio_file": "press-02.wav",
+      "timing": [
+        [
+          0,
+          124.71875
+        ]
+      ]
+    },
+    "KeyC": {
+      "audio_file": "press-03.wav",
+      "timing": [
+        [
+          0,
+          89.80208333333334
+        ]
+      ]
+    },
+    "KeyD": {
+      "audio_file": "press-04.wav",
+      "timing": [
+        [
+          0,
+          103.76041666666666
+        ]
+      ]
+    },
+    "KeyE": {
+      "audio_file": "press-05.wav",
+      "timing": [
+        [
+          0,
+          113.73958333333334
+        ]
+      ]
+    },
+    "KeyF": {
+      "audio_file": "press-06.wav",
+      "timing": [
+        [
+          0,
+          89.80208333333334
+        ]
+      ]
+    },
+    "KeyG": {
+      "audio_file": "press-07.wav",
+      "timing": [
+        [
+          0,
+          116.72916666666666
+        ]
+      ]
+    },
+    "KeyH": {
+      "audio_file": "press-08.wav",
+      "timing": [
+        [
+          0,
+          119.72916666666666
+        ]
+      ]
+    },
+    "KeyI": {
+      "audio_file": "press-09.wav",
+      "timing": [
+        [
+          0,
+          121.79166666666667
+        ]
+      ]
+    },
+    "KeyJ": {
+      "audio_file": "press-10.wav",
+      "timing": [
+        [
+          0,
+          95.85416666666667
+        ]
+      ]
+    },
+    "KeyK": {
+      "audio_file": "press-11.wav",
+      "timing": [
+        [
+          0,
+          126.78125000000001
+        ]
+      ]
+    },
+    "KeyL": {
+      "audio_file": "press-12.wav",
+      "timing": [
+        [
+          0,
+          113.73958333333334
+        ]
+      ]
+    },
+    "KeyM": {
+      "audio_file": "press-13.wav",
+      "timing": [
+        [
+          0,
+          86.80208333333333
+        ]
+      ]
+    },
+    "KeyN": {
+      "audio_file": "press-14.wav",
+      "timing": [
+        [
+          0,
+          98.78125
+        ]
+      ]
+    },
+    "KeyO": {
+      "audio_file": "press-15.wav",
+      "timing": [
+        [
+          0,
+          135.0625
+        ]
+      ]
+    },
+    "KeyP": {
+      "audio_file": "press-16.wav",
+      "timing": [
+        [
+          0,
+          118.80208333333334
+        ]
+      ]
+    },
+    "KeyQ": {
+      "audio_file": "press-17.wav",
+      "timing": [
+        [
+          0,
+          160.0
+        ]
+      ]
+    },
+    "KeyR": {
+      "audio_file": "press-18.wav",
+      "timing": [
+        [
+          0,
+          95.78125
+        ]
+      ]
+    },
+    "KeyS": {
+      "audio_file": "press-19.wav",
+      "timing": [
+        [
+          0,
+          111.75
+        ]
+      ]
+    },
+    "KeyT": {
+      "audio_file": "press-20.wav",
+      "timing": [
+        [
+          0,
+          89.80208333333334
+        ]
+      ]
+    },
+    "KeyU": {
+      "audio_file": "press-21.wav",
+      "timing": [
+        [
+          0,
+          121.71875
+        ]
+      ]
+    },
+    "KeyV": {
+      "audio_file": "press-22.wav",
+      "timing": [
+        [
+          0,
+          160.0
+        ]
+      ]
+    },
+    "KeyW": {
+      "audio_file": "press-23.wav",
+      "timing": [
+        [
+          0,
+          105.76041666666666
+        ]
+      ]
+    },
+    "KeyX": {
+      "audio_file": "press-24.wav",
+      "timing": [
+        [
+          0,
+          138.75
+        ]
+      ]
+    },
+    "KeyY": {
+      "audio_file": "press-25.wav",
+      "timing": [
+        [
+          0,
+          140.75
+        ]
+      ]
+    },
+    "KeyZ": {
+      "audio_file": "press-26.wav",
+      "timing": [
+        [
+          0,
+          124.71875
+        ]
+      ]
+    },
+    "Digit0": {
+      "audio_file": "press-27.wav",
+      "timing": [
+        [
+          0,
+          74.89583333333333
+        ]
+      ]
+    },
+    "Digit1": {
+      "audio_file": "press-28.wav",
+      "timing": [
+        [
+          0,
+          102.77083333333334
+        ]
+      ]
+    },
+    "Digit2": {
+      "audio_file": "press-29.wav",
+      "timing": [
+        [
+          0,
+          81.875
+        ]
+      ]
+    },
+    "Digit3": {
+      "audio_file": "press-30.wav",
+      "timing": [
+        [
+          0,
+          160.0
+        ]
+      ]
+    },
+    "Digit4": {
+      "audio_file": "press-31.wav",
+      "timing": [
+        [
+          0,
+          99.84375
+        ]
+      ]
+    },
+    "Digit5": {
+      "audio_file": "press-32.wav",
+      "timing": [
+        [
+          0,
+          87.875
+        ]
+      ]
+    },
+    "Digit6": {
+      "audio_file": "press-01.wav",
+      "timing": [
+        [
+          0,
+          74.83333333333333
+        ]
+      ]
+    },
+    "Digit7": {
+      "audio_file": "press-02.wav",
+      "timing": [
+        [
+          0,
+          124.71875
+        ]
+      ]
+    },
+    "Digit8": {
+      "audio_file": "press-03.wav",
+      "timing": [
+        [
+          0,
+          89.80208333333334
+        ]
+      ]
+    },
+    "Digit9": {
+      "audio_file": "press-04.wav",
+      "timing": [
+        [
+          0,
+          103.76041666666666
+        ]
+      ]
+    },
+    "F1": {
+      "audio_file": "press-05.wav",
+      "timing": [
+        [
+          0,
+          113.73958333333334
+        ]
+      ]
+    },
+    "F2": {
+      "audio_file": "press-06.wav",
+      "timing": [
+        [
+          0,
+          89.80208333333334
+        ]
+      ]
+    },
+    "F3": {
+      "audio_file": "press-07.wav",
+      "timing": [
+        [
+          0,
+          116.72916666666666
+        ]
+      ]
+    },
+    "F4": {
+      "audio_file": "press-08.wav",
+      "timing": [
+        [
+          0,
+          119.72916666666666
+        ]
+      ]
+    },
+    "F5": {
+      "audio_file": "press-09.wav",
+      "timing": [
+        [
+          0,
+          121.79166666666667
+        ]
+      ]
+    },
+    "F6": {
+      "audio_file": "press-10.wav",
+      "timing": [
+        [
+          0,
+          95.85416666666667
+        ]
+      ]
+    },
+    "F7": {
+      "audio_file": "press-11.wav",
+      "timing": [
+        [
+          0,
+          126.78125000000001
+        ]
+      ]
+    },
+    "F8": {
+      "audio_file": "press-12.wav",
+      "timing": [
+        [
+          0,
+          113.73958333333334
+        ]
+      ]
+    },
+    "F9": {
+      "audio_file": "press-13.wav",
+      "timing": [
+        [
+          0,
+          86.80208333333333
+        ]
+      ]
+    },
+    "F10": {
+      "audio_file": "press-14.wav",
+      "timing": [
+        [
+          0,
+          98.78125
+        ]
+      ]
+    },
+    "F11": {
+      "audio_file": "press-15.wav",
+      "timing": [
+        [
+          0,
+          135.0625
+        ]
+      ]
+    },
+    "F12": {
+      "audio_file": "press-16.wav",
+      "timing": [
+        [
+          0,
+          118.80208333333334
+        ]
+      ]
+    },
+    "Home": {
+      "audio_file": "press-17.wav",
+      "timing": [
+        [
+          0,
+          160.0
+        ]
+      ]
+    },
+    "End": {
+      "audio_file": "press-18.wav",
+      "timing": [
+        [
+          0,
+          95.78125
+        ]
+      ]
+    },
+    "PageUp": {
+      "audio_file": "press-19.wav",
+      "timing": [
+        [
+          0,
+          111.75
+        ]
+      ]
+    },
+    "PageDown": {
+      "audio_file": "press-20.wav",
+      "timing": [
+        [
+          0,
+          89.80208333333334
+        ]
+      ]
+    },
+    "Insert": {
+      "audio_file": "press-21.wav",
+      "timing": [
+        [
+          0,
+          121.71875
+        ]
+      ]
+    },
+    "Delete": {
+      "audio_file": "press-22.wav",
+      "timing": [
+        [
+          0,
+          160.0
+        ]
+      ]
+    },
+    "Tab": {
+      "audio_file": "press-23.wav",
+      "timing": [
+        [
+          0,
+          105.76041666666666
+        ]
+      ]
+    },
+    "Comma": {
+      "audio_file": "press-24.wav",
+      "timing": [
+        [
+          0,
+          138.75
+        ]
+      ]
+    },
+    "Period": {
+      "audio_file": "press-25.wav",
+      "timing": [
+        [
+          0,
+          140.75
+        ]
+      ]
+    },
+    "Semicolon": {
+      "audio_file": "press-26.wav",
+      "timing": [
+        [
+          0,
+          124.71875
+        ]
+      ]
+    },
+    "Quote": {
+      "audio_file": "press-27.wav",
+      "timing": [
+        [
+          0,
+          74.89583333333333
+        ]
+      ]
+    },
+    "Backquote": {
+      "audio_file": "press-28.wav",
+      "timing": [
+        [
+          0,
+          102.77083333333334
+        ]
+      ]
+    },
+    "Backslash": {
+      "audio_file": "press-29.wav",
+      "timing": [
+        [
+          0,
+          81.875
+        ]
+      ]
+    },
+    "BracketLeft": {
+      "audio_file": "press-30.wav",
+      "timing": [
+        [
+          0,
+          160.0
+        ]
+      ]
+    },
+    "BracketRight": {
+      "audio_file": "press-31.wav",
+      "timing": [
+        [
+          0,
+          99.84375
+        ]
+      ]
+    },
+    "Slash": {
+      "audio_file": "press-32.wav",
+      "timing": [
+        [
+          0,
+          87.875
+        ]
+      ]
+    },
+    "Minus": {
+      "audio_file": "press-01.wav",
+      "timing": [
+        [
+          0,
+          74.83333333333333
+        ]
+      ]
+    },
+    "Equal": {
+      "audio_file": "press-02.wav",
+      "timing": [
+        [
+          0,
+          124.71875
+        ]
+      ]
+    },
+    "ArrowUp": {
+      "audio_file": "press-03.wav",
+      "timing": [
+        [
+          0,
+          89.80208333333334
+        ]
+      ]
+    },
+    "ArrowDown": {
+      "audio_file": "press-04.wav",
+      "timing": [
+        [
+          0,
+          103.76041666666666
+        ]
+      ]
+    },
+    "ArrowLeft": {
+      "audio_file": "press-05.wav",
+      "timing": [
+        [
+          0,
+          113.73958333333334
+        ]
+      ]
+    },
+    "ArrowRight": {
+      "audio_file": "press-06.wav",
+      "timing": [
+        [
+          0,
+          89.80208333333334
+        ]
+      ]
+    },
+    "ShiftLeft": {
+      "audio_file": "press-01.wav",
+      "timing": [
+        [
+          0,
+          74.83333333333333
+        ]
+      ]
+    },
+    "ShiftRight": {
+      "audio_file": "press-02.wav",
+      "timing": [
+        [
+          0,
+          124.71875
+        ]
+      ]
+    },
+    "ControlLeft": {
+      "audio_file": "press-03.wav",
+      "timing": [
+        [
+          0,
+          89.80208333333334
+        ]
+      ]
+    },
+    "ControlRight": {
+      "audio_file": "press-04.wav",
+      "timing": [
+        [
+          0,
+          103.76041666666666
+        ]
+      ]
+    },
+    "AltLeft": {
+      "audio_file": "press-05.wav",
+      "timing": [
+        [
+          0,
+          113.73958333333334
+        ]
+      ]
+    },
+    "AltRight": {
+      "audio_file": "press-06.wav",
+      "timing": [
+        [
+          0,
+          89.80208333333334
+        ]
+      ]
+    },
+    "Escape": {
+      "audio_file": "press-01.wav",
+      "timing": [
+        [
+          0,
+          74.83333333333333
+        ]
+      ]
+    },
+    "CapsLock": {
+      "audio_file": "press-02.wav",
+      "timing": [
+        [
+          0,
+          124.71875
+        ]
+      ]
+    },
+    "NumLock": {
+      "audio_file": "press-03.wav",
+      "timing": [
+        [
+          0,
+          89.80208333333334
+        ]
+      ]
+    },
+    "PrintScreen": {
+      "audio_file": "press-04.wav",
+      "timing": [
+        [
+          0,
+          103.76041666666666
+        ]
+      ]
+    },
+    "ScrollLock": {
+      "audio_file": "press-05.wav",
+      "timing": [
+        [
+          0,
+          113.73958333333334
+        ]
+      ]
+    },
+    "Pause": {
+      "audio_file": "press-06.wav",
+      "timing": [
+        [
+          0,
+          89.80208333333334
+        ]
+      ]
+    },
+    "Space": {
+      "audio_file": "press-21.wav",
+      "timing": [
+        [
+          0,
+          121.71875
+        ]
+      ]
+    },
+    "Enter": {
+      "audio_file": "press-22.wav",
+      "timing": [
+        [
+          0,
+          160.0
+        ]
+      ]
+    },
+    "Backspace": {
+      "audio_file": "press-23.wav",
+      "timing": [
+        [
+          0,
+          105.76041666666666
+        ]
+      ]
+    },
+    "Numpad0": {
+      "audio_file": "press-01.wav",
+      "timing": [
+        [
+          0,
+          74.83333333333333
+        ]
+      ]
+    },
+    "Numpad1": {
+      "audio_file": "press-02.wav",
+      "timing": [
+        [
+          0,
+          124.71875
+        ]
+      ]
+    },
+    "Numpad2": {
+      "audio_file": "press-03.wav",
+      "timing": [
+        [
+          0,
+          89.80208333333334
+        ]
+      ]
+    },
+    "Numpad3": {
+      "audio_file": "press-04.wav",
+      "timing": [
+        [
+          0,
+          103.76041666666666
+        ]
+      ]
+    },
+    "Numpad4": {
+      "audio_file": "press-05.wav",
+      "timing": [
+        [
+          0,
+          113.73958333333334
+        ]
+      ]
+    },
+    "Numpad5": {
+      "audio_file": "press-06.wav",
+      "timing": [
+        [
+          0,
+          89.80208333333334
+        ]
+      ]
+    },
+    "Numpad6": {
+      "audio_file": "press-07.wav",
+      "timing": [
+        [
+          0,
+          116.72916666666666
+        ]
+      ]
+    },
+    "Numpad7": {
+      "audio_file": "press-08.wav",
+      "timing": [
+        [
+          0,
+          119.72916666666666
+        ]
+      ]
+    },
+    "Numpad8": {
+      "audio_file": "press-09.wav",
+      "timing": [
+        [
+          0,
+          121.79166666666667
+        ]
+      ]
+    },
+    "Numpad9": {
+      "audio_file": "press-10.wav",
+      "timing": [
+        [
+          0,
+          95.85416666666667
+        ]
+      ]
+    },
+    "NumpadAdd": {
+      "audio_file": "press-11.wav",
+      "timing": [
+        [
+          0,
+          126.78125000000001
+        ]
+      ]
+    },
+    "NumpadSubtract": {
+      "audio_file": "press-12.wav",
+      "timing": [
+        [
+          0,
+          113.73958333333334
+        ]
+      ]
+    },
+    "NumpadMultiply": {
+      "audio_file": "press-13.wav",
+      "timing": [
+        [
+          0,
+          86.80208333333333
+        ]
+      ]
+    },
+    "NumpadDivide": {
+      "audio_file": "press-14.wav",
+      "timing": [
+        [
+          0,
+          98.78125
+        ]
+      ]
+    },
+    "NumpadDecimal": {
+      "audio_file": "press-15.wav",
+      "timing": [
+        [
+          0,
+          135.0625
+        ]
+      ]
+    },
+    "NumpadEnter": {
+      "audio_file": "press-16.wav",
+      "timing": [
+        [
+          0,
+          118.80208333333334
+        ]
+      ]
+    }
+  }
+}

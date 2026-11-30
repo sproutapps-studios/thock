@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thock – free mechanical keyboard sounds for your desktop</title>
+  <meta name="description" content="Thock plays satisfying mechanical keyboard sounds while you type. Free, open source, lives in your tray.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <style>
+    :root { --accent:#8f7dff; --accent2:#3fe3ff; --text:#f4f3ff; --muted:rgba(244,243,255,.62); --line:rgba(255,255,255,.12); --card:rgba(255,255,255,.06); color-scheme: dark; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font: 16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif; color: var(--text); background: #0d0b18; min-height: 100vh; overflow-x: hidden; }
+    body::before { content:""; position: fixed; inset: 0; z-index: -1;
+      background: radial-gradient(60% 50% at 15% 0%, rgba(143,125,255,.32), transparent 70%), radial-gradient(50% 45% at 90% 20%, rgba(63,227,255,.16), transparent 70%), radial-gradient(60% 50% at 50% 100%, rgba(232,70,124,.14), transparent 70%); }
+    a { color: inherit; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 650; font-size: 19px; text-decoration: none; }
+    .brand img { width: 36px; height: 36px; border-radius: 9px; }
+    nav a.link { color: var(--muted); text-decoration: none; font-size: 15px; }
+    nav a.link:hover { color: var(--text); }
+
+    .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding: 40px 0 70px; }
+    h1 { font-size: clamp(36px, 5.5vw, 58px); line-height: 1.05; letter-spacing: -.02em; font-weight: 700; }
+    h1 span { background: linear-gradient(90deg, #b7abff, #5cecff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: 19px; color: var(--muted); margin: 18px 0 28px; max-width: 30em; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 14px; font-weight: 600; text-decoration: none; transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.primary { background: linear-gradient(145deg, #9a89ff, #5a46e6); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 10px 30px rgba(110,90,255,.45); }
+    .btn.ghost { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+    .note { margin-top: 14px; font-size: 14px; color: var(--muted); }
+    .shot { display: flex; justify-content: center; }
+    .shot img { width: min(100%, 330px); border-radius: 18px; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 30px 80px rgba(0,0,0,.55), 0 0 90px rgba(120,100,255,.28); }
+
+    section { padding: 36px 0; }
+    h2 { font-size: 28px; letter-spacing: -.01em; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 26px; max-width: 38em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 14px; }
+    .card { padding: 20px; border-radius: 20px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 0 rgba(255,255,255,.1); backdrop-filter: blur(14px); }
+    .card h3 { font-size: 17px; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 15px; }
+    .icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; font-size: 20px; background: linear-gradient(145deg, rgba(143,125,255,.5), rgba(63,227,255,.25)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+
+    .packs { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+    .packs li { padding: 14px 16px; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+    .packs b { display: block; }
+    .packs span { color: var(--muted); font-size: 14px; }
+
+    ol.steps { list-style: none; counter-reset: s; display: grid; gap: 12px; max-width: 46em; }
+    ol.steps li { counter-increment: s; position: relative; padding: 16px 18px 16px 62px; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+    ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: linear-gradient(145deg, #9a89ff, #5a46e6); }
+    details { padding: 14px 18px; border-radius: 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); margin-bottom: 10px; max-width: 46em; }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { color: var(--muted); margin-top: 8px; }
+    code { font: 14px ui-monospace, "Cascadia Code", Consolas, monospace; background: rgba(255,255,255,.09); padding: 1px 6px; border-radius: 6px; }
+    footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 40px; }
+
+    @media (max-width: 800px) { .hero { grid-template-columns: 1fr; padding-top: 10px; } .shot { order: -1; } .shot img { width: 250px; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#"><img src="logo.svg" alt="">Thock</a>
+      <a class="link" id="gh-link" href="#">GitHub</a>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <h1>Mechanical keyboard sounds. <span>Free, for everyone.</span></h1>
+        <p class="lead">Thock lives in your tray and plays a satisfying click or thock for every key you press, in any app, with any keyboard.</p>
+        <div class="buttons">
+          <a class="btn primary" id="download" href="#">Download for Windows</a>
+          <a class="btn ghost" id="gh-link-2" href="#">View source</a>
+        </div>
+        <p class="note">Free and open source (MIT). macOS version coming later.</p>
+      </div>
+      <div class="shot"><img src="screenshot.png" alt="The Thock settings window with a list of sound packs, volume and pitch sliders"></div>
+    </header>
+
+    <section id="features">
+      <h2>Small, quiet, and just what it says</h2>
+      <p class="sub">No account, no ads, no network. Thock only needs to know that a key went down.</p>
+      <div class="grid">
+        <div class="card"><div class="icon">♪</div><h3>Six sound packs</h3><p>Clicky blue, tactile brown, smooth red, deep thock, soft Topre and a vintage typewriter.</p></div>
+        <div class="card"><div class="icon">◐</div><h3>Lives in your taskbar</h3><p>Click the tray icon to switch sounds, change the volume or turn it off. Close it and it keeps running.</p></div>
+        <div class="card"><div class="icon">≈</div><h3>Never the same twice</h3><p>Every press is slightly different in pitch, so it sounds like a real keyboard, not a looped sample.</p></div>
+        <div class="card"><div class="icon">＋</div><h3>Add your own</h3><p>Drop a Mechvibes-style sound pack into a folder and it appears in the list.</p></div>
+        <div class="card"><div class="icon">⌨</div><h3>Private by design</h3><p>Thock never records, stores or sends what you type. It reacts to key presses and nothing else.</p></div>
+        <div class="card"><div class="icon">⚡</div><h3>Light on resources</h3><p>Written in Rust. Sounds play on their own audio thread, so the settings window can never slow them down.</p></div>
+      </div>
+    </section>
+
+    <section id="sounds">
+      <h2>Included sounds</h2>
+      <p class="sub">All six packs are recordings released into the public domain (CC0).</p>
+      <ul class="packs">
+        <li><b>Cherry MX Blue</b><span>Clicky, a sharp click on every press</span></li>
+        <li><b>Cherry MX Brown</b><span>Tactile, warm and smooth</span></li>
+        <li><b>Cherry MX Red</b><span>Linear, light, recorded in high quality</span></li>
+        <li><b>Thocky Deep</b><span>Deep and muffled with a soft bottom-out</span></li>
+        <li><b>Topre / Soft</b><span>Rounded and marbly, from an aluminium board</span></li>
+        <li><b>Typewriter</b><span>Metal type bars, bell and carriage return on Enter</span></li>
+      </ul>
+    </section>
+
+    <section id="install">
+      <h2>Install</h2>
+      <p class="sub">Takes about a minute.</p>
+      <ol class="steps">
+        <li><b>Download</b> the Windows installer from the latest release and run it.</li>
+        <li><b>SmartScreen warning?</b> Thock is not code-signed yet. Click <code>More info</code>, then <code>Run anyway</code>.</li>
+        <li><b>Find the icon.</b> Click the little arrow in the taskbar's tray area. Drag the Thock icon out to keep it always visible.</li>
+        <li><b>Click it</b> to pick a sound. Type anywhere and enjoy. <code>Ctrl + Alt + Shift + T</code> turns the sound on and off.</li>
+      </ol>
+    </section>
+
+    <section id="faq">
+      <h2>Questions</h2>
+      <details><summary>Does it record what I type?</summary><p>No. Thock only checks which keys are down in order to play a sound. Nothing you type is saved or sent anywhere, and the app never uses the network. The source code is open, so you can check.</p></details>
+      <details><summary>How do I add my own sounds?</summary><p>Open Thock, press the folder button, and put a sound pack folder inside. A pack is a folder with a <code>config.json</code> and its audio files in the Mechvibes format (version 2, one file per key). Reopen the window and it shows up.</p></details>
+      <details><summary>Why is there a Windows warning?</summary><p>Code-signing certificates cost money each year, and Thock is a free hobby project. The warning only means the publisher is unknown. You can build it yourself from the source if you prefer.</p></details>
+      <details><summary>Does it work in games?</summary><p>It should, because Thock does not hook into games or draw overlays; it only reads which keys are down. It has not been tested with every game yet, so tell us if one misbehaves.</p></details>
+    </section>
+
+    <footer>
+      <span>Thock is free software, MIT licensed. Sound pack credits are in the repository.</span>
+      <span><a id="gh-link-3" href="#">GitHub</a> · <a id="issues-link" href="#">Report a problem</a></span>
+    </footer>
+  </div>
+
+  <script>
+    /* Change this to your GitHub user and repository name. */
+    const REPO = "sproutapps-studios/thock";
+    const base = `https://github.com/${REPO}`;
+    document.getElementById("download").href = `${base}/releases/latest`;
+    for (const id of ["gh-link", "gh-link-2", "gh-link-3"]) document.getElementById(id).href = base;
+    document.getElementById("issues-link").href = `${base}/issues`;
+  </script>
+</body>
+</html>

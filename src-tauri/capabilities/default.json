@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "Permissions for the Thock settings popover",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

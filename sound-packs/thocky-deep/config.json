@@ -1,0 +1,930 @@
+{
+  "config_version": "2",
+  "id": "thocky-deep",
+  "name": "Thocky Deep",
+  "author": "aliyahb (Freesound 869165); cut by thock contributors",
+  "description": "Deep, muffled thock with a soft, rounded bottom-out. The calmest, most satisfying keyboard sound.",
+  "version": "1.0.0",
+  "definition_method": "multi",
+  "tags": [
+    "Thocky",
+    "Deep",
+    "Muffled",
+    "Mechanical"
+  ],
+  "options": {
+    "recommended_volume": 0.85,
+    "random_pitch": true
+  },
+  "definitions": {
+    "KeyA": {
+      "audio_file": "v0-down.wav",
+      "timing": [
+        [
+          0,
+          77.97916666666667
+        ]
+      ]
+    },
+    "KeyB": {
+      "audio_file": "v1-down.wav",
+      "timing": [
+        [
+          0,
+          139.4375
+        ]
+      ]
+    },
+    "KeyC": {
+      "audio_file": "v2-down.wav",
+      "timing": [
+        [
+          0,
+          91.39583333333333
+        ]
+      ]
+    },
+    "KeyD": {
+      "audio_file": "v3-down.wav",
+      "timing": [
+        [
+          0,
+          109.70833333333334
+        ]
+      ]
+    },
+    "KeyE": {
+      "audio_file": "v4-down.wav",
+      "timing": [
+        [
+          0,
+          136.75
+        ]
+      ]
+    },
+    "KeyF": {
+      "audio_file": "v5-down.wav",
+      "timing": [
+        [
+          0,
+          96.72916666666667
+        ]
+      ]
+    },
+    "KeyG": {
+      "audio_file": "v6-down.wav",
+      "timing": [
+        [
+          0,
+          75.8125
+        ]
+      ]
+    },
+    "KeyH": {
+      "audio_file": "v7-down.wav",
+      "timing": [
+        [
+          0,
+          70.16666666666667
+        ]
+      ]
+    },
+    "KeyI": {
+      "audio_file": "v0-down.wav",
+      "timing": [
+        [
+          0,
+          77.97916666666667
+        ]
+      ]
+    },
+    "KeyJ": {
+      "audio_file": "v1-down.wav",
+      "timing": [
+        [
+          0,
+          139.4375
+        ]
+      ]
+    },
+    "KeyK": {
+      "audio_file": "v2-down.wav",
+      "timing": [
+        [
+          0,
+          91.39583333333333
+        ]
+      ]
+    },
+    "KeyL": {
+      "audio_file": "v3-down.wav",
+      "timing": [
+        [
+          0,
+          109.70833333333334
+        ]
+      ]
+    },
+    "KeyM": {
+      "audio_file": "v4-down.wav",
+      "timing": [
+        [
+          0,
+          136.75
+        ]
+      ]
+    },
+    "KeyN": {
+      "audio_file": "v5-down.wav",
+      "timing": [
+        [
+          0,
+          96.72916666666667
+        ]
+      ]
+    },
+    "KeyO": {
+      "audio_file": "v6-down.wav",
+      "timing": [
+        [
+          0,
+          75.8125
+        ]
+      ]
+    },
+    "KeyP": {
+      "audio_file": "v7-down.wav",
+      "timing": [
+        [
+          0,
+          70.16666666666667
+        ]
+      ]
+    },
+    "KeyQ": {
+      "audio_file": "v0-down.wav",
+      "timing": [
+        [
+          0,
+          77.97916666666667
+        ]
+      ]
+    },
+    "KeyR": {
+      "audio_file": "v1-down.wav",
+      "timing": [
+        [
+          0,
+          139.4375
+        ]
+      ]
+    },
+    "KeyS": {
+      "audio_file": "v2-down.wav",
+      "timing": [
+        [
+          0,
+          91.39583333333333
+        ]
+      ]
+    },
+    "KeyT": {
+      "audio_file": "v3-down.wav",
+      "timing": [
+        [
+          0,
+          109.70833333333334
+        ]
+      ]
+    },
+    "KeyU": {
+      "audio_file": "v4-down.wav",
+      "timing": [
+        [
+          0,
+          136.75
+        ]
+      ]
+    },
+    "KeyV": {
+      "audio_file": "v5-down.wav",
+      "timing": [
+        [
+          0,
+          96.72916666666667
+        ]
+      ]
+    },
+    "KeyW": {
+      "audio_file": "v6-down.wav",
+      "timing": [
+        [
+          0,
+          75.8125
+        ]
+      ]
+    },
+    "KeyX": {
+      "audio_file": "v7-down.wav",
+      "timing": [
+        [
+          0,
+          70.16666666666667
+        ]
+      ]
+    },
+    "KeyY": {
+      "audio_file": "v0-down.wav",
+      "timing": [
+        [
+          0,
+          77.97916666666667
+        ]
+      ]
+    },
+    "KeyZ": {
+      "audio_file": "v1-down.wav",
+      "timing": [
+        [
+          0,
+          139.4375
+        ]
+      ]
+    },
+    "Digit0": {
+      "audio_file": "v2-down.wav",
+      "timing": [
+        [
+          0,
+          91.39583333333333
+        ]
+      ]
+    },
+    "Digit1": {
+      "audio_file": "v3-down.wav",
+      "timing": [
+        [
+          0,
+          109.70833333333334
+        ]
+      ]
+    },
+    "Digit2": {
+      "audio_file": "v4-down.wav",
+      "timing": [
+        [
+          0,
+          136.75
+        ]
+      ]
+    },
+    "Digit3": {
+      "audio_file": "v5-down.wav",
+      "timing": [
+        [
+          0,
+          96.72916666666667
+        ]
+      ]
+    },
+    "Digit4": {
+      "audio_file": "v6-down.wav",
+      "timing": [
+        [
+          0,
+          75.8125
+        ]
+      ]
+    },
+    "Digit5": {
+      "audio_file": "v7-down.wav",
+      "timing": [
+        [
+          0,
+          70.16666666666667
+        ]
+      ]
+    },
+    "Digit6": {
+      "audio_file": "v0-down.wav",
+      "timing": [
+        [
+          0,
+          77.97916666666667
+        ]
+      ]
+    },
+    "Digit7": {
+      "audio_file": "v1-down.wav",
+      "timing": [
+        [
+          0,
+          139.4375
+        ]
+      ]
+    },
+    "Digit8": {
+      "audio_file": "v2-down.wav",
+      "timing": [
+        [
+          0,
+          91.39583333333333
+        ]
+      ]
+    },
+    "Digit9": {
+      "audio_file": "v3-down.wav",
+      "timing": [
+        [
+          0,
+          109.70833333333334
+        ]
+      ]
+    },
+    "F1": {
+      "audio_file": "v4-down.wav",
+      "timing": [
+        [
+          0,
+          136.75
+        ]
+      ]
+    },
+    "F2": {
+      "audio_file": "v5-down.wav",
+      "timing": [
+        [
+          0,
+          96.72916666666667
+        ]
+      ]
+    },
+    "F3": {
+      "audio_file": "v6-down.wav",
+      "timing": [
+        [
+          0,
+          75.8125
+        ]
+      ]
+    },
+    "F4": {
+      "audio_file": "v7-down.wav",
+      "timing": [
+        [
+          0,
+          70.16666666666667
+        ]
+      ]
+    },
+    "F5": {
+      "audio_file": "v0-down.wav",
+      "timing": [
+        [
+          0,
+          77.97916666666667
+        ]
+      ]
+    },
+    "F6": {
+      "audio_file": "v1-down.wav",
+      "timing": [
+        [
+          0,
+          139.4375
+        ]
+      ]
+    },
+    "F7": {
+      "audio_file": "v2-down.wav",
+      "timing": [
+        [
+          0,
+          91.39583333333333
+        ]
+      ]
+    },
+    "F8": {
+      "audio_file": "v3-down.wav",
+      "timing": [
+        [
+          0,
+          109.70833333333334
+        ]
+      ]
+    },
+    "F9": {
+      "audio_file": "v4-down.wav",
+      "timing": [
+        [
+          0,
+          136.75
+        ]
+      ]
+    },
+    "F10": {
+      "audio_file": "v5-down.wav",
+      "timing": [
+        [
+          0,
+          96.72916666666667
+        ]
+      ]
+    },
+    "F11": {
+      "audio_file": "v6-down.wav",
+      "timing": [
+        [
+          0,
+          75.8125
+        ]
+      ]
+    },
+    "F12": {
+      "audio_file": "v7-down.wav",
+      "timing": [
+        [
+          0,
+          70.16666666666667
+        ]
+      ]
+    },
+    "Home": {
+      "audio_file": "v0-down.wav",
+      "timing": [
+        [
+          0,
+          77.97916666666667
+        ]
+      ]
+    },
+    "End": {
+      "audio_file": "v1-down.wav",
+      "timing": [
+        [
+          0,
+          139.4375
+        ]
+      ]
+    },
+    "PageUp": {
+      "audio_file": "v2-down.wav",
+      "timing": [
+        [
+          0,
+          91.39583333333333
+        ]
+      ]
+    },
+    "PageDown": {
+      "audio_file": "v3-down.wav",
+      "timing": [
+        [
+          0,
+          109.70833333333334
+        ]
+      ]
+    },
+    "Insert": {
+      "audio_file": "v4-down.wav",
+      "timing": [
+        [
+          0,
+          136.75
+        ]
+      ]
+    },
+    "Delete": {
+      "audio_file": "v5-down.wav",
+      "timing": [
+        [
+          0,
+          96.72916666666667
+        ]
+      ]
+    },
+    "Tab": {
+      "audio_file": "v6-down.wav",
+      "timing": [
+        [
+          0,
+          75.8125
+        ]
+      ]
+    },
+    "Comma": {
+      "audio_file": "v7-down.wav",
+      "timing": [
+        [
+          0,
+          70.16666666666667
+        ]
+      ]
+    },
+    "Period": {
+      "audio_file": "v0-down.wav",
+      "timing": [
+        [
+          0,
+          77.97916666666667
+        ]
+      ]
+    },
+    "Semicolon": {
+      "audio_file": "v1-down.wav",
+      "timing": [
+        [
+          0,
+          139.4375
+        ]
+      ]
+    },
+    "Quote": {
+      "audio_file": "v2-down.wav",
+      "timing": [
+        [
+          0,
+          91.39583333333333
+        ]
+      ]
+    },
+    "Backquote": {
+      "audio_file": "v3-down.wav",
+      "timing": [
+        [
+          0,
+          109.70833333333334
+        ]
+      ]
+    },
+    "Backslash": {
+      "audio_file": "v4-down.wav",
+      "timing": [
+        [
+          0,
+          136.75
+        ]
+      ]
+    },
+    "BracketLeft": {
+      "audio_file": "v5-down.wav",
+      "timing": [
+        [
+          0,
+          96.72916666666667
+        ]
+      ]
+    },
+    "BracketRight": {
+      "audio_file": "v6-down.wav",
+      "timing": [
+        [
+          0,
+          75.8125
+        ]
+      ]
+    },
+    "Slash": {
+      "audio_file": "v7-down.wav",
+      "timing": [
+        [
+          0,
+          70.16666666666667
+        ]
+      ]
+    },
+    "Minus": {
+      "audio_file": "v0-down.wav",
+      "timing": [
+        [
+          0,
+          77.97916666666667
+        ]
+      ]
+    },
+    "Equal": {
+      "audio_file": "v1-down.wav",
+      "timing": [
+        [
+          0,
+          139.4375
+        ]
+      ]
+    },
+    "ArrowUp": {
+      "audio_file": "v2-down.wav",
+      "timing": [
+        [
+          0,
+          91.39583333333333
+        ]
+      ]
+    },
+    "ArrowDown": {
+      "audio_file": "v3-down.wav",
+      "timing": [
+        [
+          0,
+          109.70833333333334
+        ]
+      ]
+    },
+    "ArrowLeft": {
+      "audio_file": "v4-down.wav",
+      "timing": [
+        [
+          0,
+          136.75
+        ]
+      ]
+    },
+    "ArrowRight": {
+      "audio_file": "v5-down.wav",
+      "timing": [
+        [
+          0,
+          96.72916666666667
+        ]
+      ]
+    },
+    "ShiftLeft": {
+      "audio_file": "v0-down.wav",
+      "timing": [
+        [
+          0,
+          77.97916666666667
+        ]
+      ]
+    },
+    "ShiftRight": {
+      "audio_file": "v1-down.wav",
+      "timing": [
+        [
+          0,
+          139.4375
+        ]
+      ]
+    },
+    "ControlLeft": {
+      "audio_file": "v2-down.wav",
+      "timing": [
+        [
+          0,
+          91.39583333333333
+        ]
+      ]
+    },
+    "ControlRight": {
+      "audio_file": "v3-down.wav",
+      "timing": [
+        [
+          0,
+          109.70833333333334
+        ]
+      ]
+    },
+    "AltLeft": {
+      "audio_file": "v4-down.wav",
+      "timing": [
+        [
+          0,
+          136.75
+        ]
+      ]
+    },
+    "AltRight": {
+      "audio_file": "v5-down.wav",
+      "timing": [
+        [
+          0,
+          96.72916666666667
+        ]
+      ]
+    },
+    "Escape": {
+      "audio_file": "v0-down.wav",
+      "timing": [
+        [
+          0,
+          77.97916666666667
+        ]
+      ]
+    },
+    "CapsLock": {
+      "audio_file": "v1-down.wav",
+      "timing": [
+        [
+          0,
+          139.4375
+        ]
+      ]
+    },
+    "NumLock": {
+      "audio_file": "v2-down.wav",
+      "timing": [
+        [
+          0,
+          91.39583333333333
+        ]
+      ]
+    },
+    "PrintScreen": {
+      "audio_file": "v3-down.wav",
+      "timing": [
+        [
+          0,
+          109.70833333333334
+        ]
+      ]
+    },
+    "ScrollLock": {
+      "audio_file": "v4-down.wav",
+      "timing": [
+        [
+          0,
+          136.75
+        ]
+      ]
+    },
+    "Pause": {
+      "audio_file": "v5-down.wav",
+      "timing": [
+        [
+          0,
+          96.72916666666667
+        ]
+      ]
+    },
+    "Space": {
+      "audio_file": "k57-down.wav",
+      "timing": [
+        [
+          0,
+          85.58333333333333
+        ]
+      ]
+    },
+    "Enter": {
+      "audio_file": "k28-down.wav",
+      "timing": [
+        [
+          0,
+          147.91666666666666
+        ]
+      ]
+    },
+    "Backspace": {
+      "audio_file": "k14-down.wav",
+      "timing": [
+        [
+          0,
+          91.25
+        ]
+      ]
+    },
+    "Numpad0": {
+      "audio_file": "v0-down.wav",
+      "timing": [
+        [
+          0,
+          77.97916666666667
+        ]
+      ]
+    },
+    "Numpad1": {
+      "audio_file": "v1-down.wav",
+      "timing": [
+        [
+          0,
+          139.4375
+        ]
+      ]
+    },
+    "Numpad2": {
+      "audio_file": "v2-down.wav",
+      "timing": [
+        [
+          0,
+          91.39583333333333
+        ]
+      ]
+    },
+    "Numpad3": {
+      "audio_file": "v3-down.wav",
+      "timing": [
+        [
+          0,
+          109.70833333333334
+        ]
+      ]
+    },
+    "Numpad4": {
+      "audio_file": "v4-down.wav",
+      "timing": [
+        [
+          0,
+          136.75
+        ]
+      ]
+    },
+    "Numpad5": {
+      "audio_file": "v5-down.wav",
+      "timing": [
+        [
+          0,
+          96.72916666666667
+        ]
+      ]
+    },
+    "Numpad6": {
+      "audio_file": "v6-down.wav",
+      "timing": [
+        [
+          0,
+          75.8125
+        ]
+      ]
+    },
+    "Numpad7": {
+      "audio_file": "v7-down.wav",
+      "timing": [
+        [
+          0,
+          70.16666666666667
+        ]
+      ]
+    },
+    "Numpad8": {
+      "audio_file": "v0-down.wav",
+      "timing": [
+        [
+          0,
+          77.97916666666667
+        ]
+      ]
+    },
+    "Numpad9": {
+      "audio_file": "v1-down.wav",
+      "timing": [
+        [
+          0,
+          139.4375
+        ]
+      ]
+    },
+    "NumpadAdd": {
+      "audio_file": "v2-down.wav",
+      "timing": [
+        [
+          0,
+          91.39583333333333
+        ]
+      ]
+    },
+    "NumpadSubtract": {
+      "audio_file": "v3-down.wav",
+      "timing": [
+        [
+          0,
+          109.70833333333334
+        ]
+      ]
+    },
+    "NumpadMultiply": {
+      "audio_file": "v4-down.wav",
+      "timing": [
+        [
+          0,
+          136.75
+        ]
+      ]
+    },
+    "NumpadDivide": {
+      "audio_file": "v5-down.wav",
+      "timing": [
+        [
+          0,
+          96.72916666666667
+        ]
+      ]
+    },
+    "NumpadDecimal": {
+      "audio_file": "v6-down.wav",
+      "timing": [
+        [
+          0,
+          75.8125
+        ]
+      ]
+    },
+    "NumpadEnter": {
+      "audio_file": "v7-down.wav",
+      "timing": [
+        [
+          0,
+          70.16666666666667
+        ]
+      ]
+    }
+  }
+}

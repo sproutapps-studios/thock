@@ -1,0 +1,930 @@
+{
+  "config_version": "2",
+  "id": "cherry-mx-blue-clicky",
+  "name": "Cherry MX Blue (Clicky)",
+  "author": "EricsSoundschmiede (Freesound 382057); cut by Keyslam",
+  "description": "Crisp click on every press. Actual Cherry MX Blue switches recorded with a condenser mic.",
+  "version": "1.0.0",
+  "definition_method": "multi",
+  "tags": [
+    "Cherry MX",
+    "Blue",
+    "Clicky",
+    "Mechanical"
+  ],
+  "options": {
+    "recommended_volume": 0.85,
+    "random_pitch": true
+  },
+  "definitions": {
+    "KeyA": {
+      "audio_file": "key-medium-1.wav",
+      "timing": [
+        [
+          0,
+          99.52083333333334
+        ]
+      ]
+    },
+    "KeyB": {
+      "audio_file": "key-medium-2.wav",
+      "timing": [
+        [
+          0,
+          68.5625
+        ]
+      ]
+    },
+    "KeyC": {
+      "audio_file": "key-medium-3.wav",
+      "timing": [
+        [
+          0,
+          69.5
+        ]
+      ]
+    },
+    "KeyD": {
+      "audio_file": "key-medium-4.wav",
+      "timing": [
+        [
+          0,
+          92.39583333333333
+        ]
+      ]
+    },
+    "KeyE": {
+      "audio_file": "key-medium-5.wav",
+      "timing": [
+        [
+          0,
+          88.125
+        ]
+      ]
+    },
+    "KeyF": {
+      "audio_file": "key-medium-6.wav",
+      "timing": [
+        [
+          0,
+          46.5
+        ]
+      ]
+    },
+    "KeyG": {
+      "audio_file": "key-hard-1.wav",
+      "timing": [
+        [
+          0,
+          60.020833333333336
+        ]
+      ]
+    },
+    "KeyH": {
+      "audio_file": "key-hard-2.wav",
+      "timing": [
+        [
+          0,
+          73.625
+        ]
+      ]
+    },
+    "KeyI": {
+      "audio_file": "key-hard-3.wav",
+      "timing": [
+        [
+          0,
+          96.6875
+        ]
+      ]
+    },
+    "KeyJ": {
+      "audio_file": "key-hard-4.wav",
+      "timing": [
+        [
+          0,
+          92.20833333333334
+        ]
+      ]
+    },
+    "KeyK": {
+      "audio_file": "key-hard-5.wav",
+      "timing": [
+        [
+          0,
+          64.16666666666666
+        ]
+      ]
+    },
+    "KeyL": {
+      "audio_file": "key-hard-6.wav",
+      "timing": [
+        [
+          0,
+          75.04166666666667
+        ]
+      ]
+    },
+    "KeyM": {
+      "audio_file": "key-medium-1.wav",
+      "timing": [
+        [
+          0,
+          99.52083333333334
+        ]
+      ]
+    },
+    "KeyN": {
+      "audio_file": "key-medium-2.wav",
+      "timing": [
+        [
+          0,
+          68.5625
+        ]
+      ]
+    },
+    "KeyO": {
+      "audio_file": "key-medium-3.wav",
+      "timing": [
+        [
+          0,
+          69.5
+        ]
+      ]
+    },
+    "KeyP": {
+      "audio_file": "key-medium-4.wav",
+      "timing": [
+        [
+          0,
+          92.39583333333333
+        ]
+      ]
+    },
+    "KeyQ": {
+      "audio_file": "key-medium-5.wav",
+      "timing": [
+        [
+          0,
+          88.125
+        ]
+      ]
+    },
+    "KeyR": {
+      "audio_file": "key-medium-6.wav",
+      "timing": [
+        [
+          0,
+          46.5
+        ]
+      ]
+    },
+    "KeyS": {
+      "audio_file": "key-hard-1.wav",
+      "timing": [
+        [
+          0,
+          60.020833333333336
+        ]
+      ]
+    },
+    "KeyT": {
+      "audio_file": "key-hard-2.wav",
+      "timing": [
+        [
+          0,
+          73.625
+        ]
+      ]
+    },
+    "KeyU": {
+      "audio_file": "key-hard-3.wav",
+      "timing": [
+        [
+          0,
+          96.6875
+        ]
+      ]
+    },
+    "KeyV": {
+      "audio_file": "key-hard-4.wav",
+      "timing": [
+        [
+          0,
+          92.20833333333334
+        ]
+      ]
+    },
+    "KeyW": {
+      "audio_file": "key-hard-5.wav",
+      "timing": [
+        [
+          0,
+          64.16666666666666
+        ]
+      ]
+    },
+    "KeyX": {
+      "audio_file": "key-hard-6.wav",
+      "timing": [
+        [
+          0,
+          75.04166666666667
+        ]
+      ]
+    },
+    "KeyY": {
+      "audio_file": "key-medium-1.wav",
+      "timing": [
+        [
+          0,
+          99.52083333333334
+        ]
+      ]
+    },
+    "KeyZ": {
+      "audio_file": "key-medium-2.wav",
+      "timing": [
+        [
+          0,
+          68.5625
+        ]
+      ]
+    },
+    "Digit0": {
+      "audio_file": "key-medium-3.wav",
+      "timing": [
+        [
+          0,
+          69.5
+        ]
+      ]
+    },
+    "Digit1": {
+      "audio_file": "key-medium-4.wav",
+      "timing": [
+        [
+          0,
+          92.39583333333333
+        ]
+      ]
+    },
+    "Digit2": {
+      "audio_file": "key-medium-5.wav",
+      "timing": [
+        [
+          0,
+          88.125
+        ]
+      ]
+    },
+    "Digit3": {
+      "audio_file": "key-medium-6.wav",
+      "timing": [
+        [
+          0,
+          46.5
+        ]
+      ]
+    },
+    "Digit4": {
+      "audio_file": "key-hard-1.wav",
+      "timing": [
+        [
+          0,
+          60.020833333333336
+        ]
+      ]
+    },
+    "Digit5": {
+      "audio_file": "key-hard-2.wav",
+      "timing": [
+        [
+          0,
+          73.625
+        ]
+      ]
+    },
+    "Digit6": {
+      "audio_file": "key-hard-3.wav",
+      "timing": [
+        [
+          0,
+          96.6875
+        ]
+      ]
+    },
+    "Digit7": {
+      "audio_file": "key-hard-4.wav",
+      "timing": [
+        [
+          0,
+          92.20833333333334
+        ]
+      ]
+    },
+    "Digit8": {
+      "audio_file": "key-hard-5.wav",
+      "timing": [
+        [
+          0,
+          64.16666666666666
+        ]
+      ]
+    },
+    "Digit9": {
+      "audio_file": "key-hard-6.wav",
+      "timing": [
+        [
+          0,
+          75.04166666666667
+        ]
+      ]
+    },
+    "F1": {
+      "audio_file": "key-medium-1.wav",
+      "timing": [
+        [
+          0,
+          99.52083333333334
+        ]
+      ]
+    },
+    "F2": {
+      "audio_file": "key-medium-2.wav",
+      "timing": [
+        [
+          0,
+          68.5625
+        ]
+      ]
+    },
+    "F3": {
+      "audio_file": "key-medium-3.wav",
+      "timing": [
+        [
+          0,
+          69.5
+        ]
+      ]
+    },
+    "F4": {
+      "audio_file": "key-medium-4.wav",
+      "timing": [
+        [
+          0,
+          92.39583333333333
+        ]
+      ]
+    },
+    "F5": {
+      "audio_file": "key-medium-5.wav",
+      "timing": [
+        [
+          0,
+          88.125
+        ]
+      ]
+    },
+    "F6": {
+      "audio_file": "key-medium-6.wav",
+      "timing": [
+        [
+          0,
+          46.5
+        ]
+      ]
+    },
+    "F7": {
+      "audio_file": "key-hard-1.wav",
+      "timing": [
+        [
+          0,
+          60.020833333333336
+        ]
+      ]
+    },
+    "F8": {
+      "audio_file": "key-hard-2.wav",
+      "timing": [
+        [
+          0,
+          73.625
+        ]
+      ]
+    },
+    "F9": {
+      "audio_file": "key-hard-3.wav",
+      "timing": [
+        [
+          0,
+          96.6875
+        ]
+      ]
+    },
+    "F10": {
+      "audio_file": "key-hard-4.wav",
+      "timing": [
+        [
+          0,
+          92.20833333333334
+        ]
+      ]
+    },
+    "F11": {
+      "audio_file": "key-hard-5.wav",
+      "timing": [
+        [
+          0,
+          64.16666666666666
+        ]
+      ]
+    },
+    "F12": {
+      "audio_file": "key-hard-6.wav",
+      "timing": [
+        [
+          0,
+          75.04166666666667
+        ]
+      ]
+    },
+    "Home": {
+      "audio_file": "key-medium-1.wav",
+      "timing": [
+        [
+          0,
+          99.52083333333334
+        ]
+      ]
+    },
+    "End": {
+      "audio_file": "key-medium-2.wav",
+      "timing": [
+        [
+          0,
+          68.5625
+        ]
+      ]
+    },
+    "PageUp": {
+      "audio_file": "key-medium-3.wav",
+      "timing": [
+        [
+          0,
+          69.5
+        ]
+      ]
+    },
+    "PageDown": {
+      "audio_file": "key-medium-4.wav",
+      "timing": [
+        [
+          0,
+          92.39583333333333
+        ]
+      ]
+    },
+    "Insert": {
+      "audio_file": "key-medium-5.wav",
+      "timing": [
+        [
+          0,
+          88.125
+        ]
+      ]
+    },
+    "Delete": {
+      "audio_file": "key-medium-6.wav",
+      "timing": [
+        [
+          0,
+          46.5
+        ]
+      ]
+    },
+    "Tab": {
+      "audio_file": "key-hard-1.wav",
+      "timing": [
+        [
+          0,
+          60.020833333333336
+        ]
+      ]
+    },
+    "Comma": {
+      "audio_file": "key-hard-2.wav",
+      "timing": [
+        [
+          0,
+          73.625
+        ]
+      ]
+    },
+    "Period": {
+      "audio_file": "key-hard-3.wav",
+      "timing": [
+        [
+          0,
+          96.6875
+        ]
+      ]
+    },
+    "Semicolon": {
+      "audio_file": "key-hard-4.wav",
+      "timing": [
+        [
+          0,
+          92.20833333333334
+        ]
+      ]
+    },
+    "Quote": {
+      "audio_file": "key-hard-5.wav",
+      "timing": [
+        [
+          0,
+          64.16666666666666
+        ]
+      ]
+    },
+    "Backquote": {
+      "audio_file": "key-hard-6.wav",
+      "timing": [
+        [
+          0,
+          75.04166666666667
+        ]
+      ]
+    },
+    "Backslash": {
+      "audio_file": "key-medium-1.wav",
+      "timing": [
+        [
+          0,
+          99.52083333333334
+        ]
+      ]
+    },
+    "BracketLeft": {
+      "audio_file": "key-medium-2.wav",
+      "timing": [
+        [
+          0,
+          68.5625
+        ]
+      ]
+    },
+    "BracketRight": {
+      "audio_file": "key-medium-3.wav",
+      "timing": [
+        [
+          0,
+          69.5
+        ]
+      ]
+    },
+    "Slash": {
+      "audio_file": "key-medium-4.wav",
+      "timing": [
+        [
+          0,
+          92.39583333333333
+        ]
+      ]
+    },
+    "Minus": {
+      "audio_file": "key-medium-5.wav",
+      "timing": [
+        [
+          0,
+          88.125
+        ]
+      ]
+    },
+    "Equal": {
+      "audio_file": "key-medium-6.wav",
+      "timing": [
+        [
+          0,
+          46.5
+        ]
+      ]
+    },
+    "ArrowUp": {
+      "audio_file": "key-hard-1.wav",
+      "timing": [
+        [
+          0,
+          60.020833333333336
+        ]
+      ]
+    },
+    "ArrowDown": {
+      "audio_file": "key-hard-2.wav",
+      "timing": [
+        [
+          0,
+          73.625
+        ]
+      ]
+    },
+    "ArrowLeft": {
+      "audio_file": "key-hard-3.wav",
+      "timing": [
+        [
+          0,
+          96.6875
+        ]
+      ]
+    },
+    "ArrowRight": {
+      "audio_file": "key-hard-4.wav",
+      "timing": [
+        [
+          0,
+          92.20833333333334
+        ]
+      ]
+    },
+    "ShiftLeft": {
+      "audio_file": "key-slam-1.wav",
+      "timing": [
+        [
+          0,
+          112.3125
+        ]
+      ]
+    },
+    "ShiftRight": {
+      "audio_file": "key-slam-2.wav",
+      "timing": [
+        [
+          0,
+          120.97916666666667
+        ]
+      ]
+    },
+    "ControlLeft": {
+      "audio_file": "key-slam-3.wav",
+      "timing": [
+        [
+          0,
+          90.95833333333333
+        ]
+      ]
+    },
+    "ControlRight": {
+      "audio_file": "key-slam-4.wav",
+      "timing": [
+        [
+          0,
+          153.5625
+        ]
+      ]
+    },
+    "AltLeft": {
+      "audio_file": "key-slam-5.wav",
+      "timing": [
+        [
+          0,
+          124.25
+        ]
+      ]
+    },
+    "AltRight": {
+      "audio_file": "key-slam-6.wav",
+      "timing": [
+        [
+          0,
+          117.41666666666667
+        ]
+      ]
+    },
+    "Escape": {
+      "audio_file": "key-medium-1.wav",
+      "timing": [
+        [
+          0,
+          99.52083333333334
+        ]
+      ]
+    },
+    "CapsLock": {
+      "audio_file": "key-medium-2.wav",
+      "timing": [
+        [
+          0,
+          68.5625
+        ]
+      ]
+    },
+    "NumLock": {
+      "audio_file": "key-medium-3.wav",
+      "timing": [
+        [
+          0,
+          69.5
+        ]
+      ]
+    },
+    "PrintScreen": {
+      "audio_file": "key-medium-4.wav",
+      "timing": [
+        [
+          0,
+          92.39583333333333
+        ]
+      ]
+    },
+    "ScrollLock": {
+      "audio_file": "key-medium-5.wav",
+      "timing": [
+        [
+          0,
+          88.125
+        ]
+      ]
+    },
+    "Pause": {
+      "audio_file": "key-medium-6.wav",
+      "timing": [
+        [
+          0,
+          46.5
+        ]
+      ]
+    },
+    "Enter": {
+      "audio_file": "wide-medium-1.wav",
+      "timing": [
+        [
+          0,
+          74.97916666666667
+        ]
+      ]
+    },
+    "Space": {
+      "audio_file": "wide-medium-2.wav",
+      "timing": [
+        [
+          0,
+          64.02083333333333
+        ]
+      ]
+    },
+    "Backspace": {
+      "audio_file": "wide-medium-3.wav",
+      "timing": [
+        [
+          0,
+          73.66666666666667
+        ]
+      ]
+    },
+    "Numpad0": {
+      "audio_file": "key-medium-1.wav",
+      "timing": [
+        [
+          0,
+          99.52083333333334
+        ]
+      ]
+    },
+    "Numpad1": {
+      "audio_file": "key-medium-2.wav",
+      "timing": [
+        [
+          0,
+          68.5625
+        ]
+      ]
+    },
+    "Numpad2": {
+      "audio_file": "key-medium-3.wav",
+      "timing": [
+        [
+          0,
+          69.5
+        ]
+      ]
+    },
+    "Numpad3": {
+      "audio_file": "key-medium-4.wav",
+      "timing": [
+        [
+          0,
+          92.39583333333333
+        ]
+      ]
+    },
+    "Numpad4": {
+      "audio_file": "key-medium-5.wav",
+      "timing": [
+        [
+          0,
+          88.125
+        ]
+      ]
+    },
+    "Numpad5": {
+      "audio_file": "key-medium-6.wav",
+      "timing": [
+        [
+          0,
+          46.5
+        ]
+      ]
+    },
+    "Numpad6": {
+      "audio_file": "key-hard-1.wav",
+      "timing": [
+        [
+          0,
+          60.020833333333336
+        ]
+      ]
+    },
+    "Numpad7": {
+      "audio_file": "key-hard-2.wav",
+      "timing": [
+        [
+          0,
+          73.625
+        ]
+      ]
+    },
+    "Numpad8": {
+      "audio_file": "key-hard-3.wav",
+      "timing": [
+        [
+          0,
+          96.6875
+        ]
+      ]
+    },
+    "Numpad9": {
+      "audio_file": "key-hard-4.wav",
+      "timing": [
+        [
+          0,
+          92.20833333333334
+        ]
+      ]
+    },
+    "NumpadAdd": {
+      "audio_file": "key-hard-5.wav",
+      "timing": [
+        [
+          0,
+          64.16666666666666
+        ]
+      ]
+    },
+    "NumpadSubtract": {
+      "audio_file": "key-hard-6.wav",
+      "timing": [
+        [
+          0,
+          75.04166666666667
+        ]
+      ]
+    },
+    "NumpadMultiply": {
+      "audio_file": "key-medium-1.wav",
+      "timing": [
+        [
+          0,
+          99.52083333333334
+        ]
+      ]
+    },
+    "NumpadDivide": {
+      "audio_file": "key-medium-2.wav",
+      "timing": [
+        [
+          0,
+          68.5625
+        ]
+      ]
+    },
+    "NumpadDecimal": {
+      "audio_file": "key-medium-3.wav",
+      "timing": [
+        [
+          0,
+          69.5
+        ]
+      ]
+    },
+    "NumpadEnter": {
+      "audio_file": "key-medium-4.wav",
+      "timing": [
+        [
+          0,
+          92.39583333333333
+        ]
+      ]
+    }
+  }
+}

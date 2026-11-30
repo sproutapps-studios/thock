@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a6b"/><stop offset=".5" stop-color="#e8467c"/><stop offset="1" stop-color="#4b1d8f"/></linearGradient>
+<radialGradient id="glow" cx=".25" cy=".1" r=".9"><stop offset="0" stop-color="#ffe3c8" stop-opacity=".7"/><stop offset="1" stop-color="#ffe3c8" stop-opacity="0"/></radialGradient>
+<linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".6" stop-color="#ffe4f0" stop-opacity=".62"/><stop offset="1" stop-color="#ffc7e1" stop-opacity=".42"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient>
+<filter id="b30" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter>
+<filter id="b100" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="100"/></filter>
+<clipPath id="c"><rect width="1024" height="1024" rx="229"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<rect width="1024" height="1024" fill="url(#glow)"/>
+<circle cx="200" cy="900" r="260" fill="#6a3cff" opacity=".55" filter="url(#b100)"/>
+<path d="M297 236 H727 A85 85 0 0 1 727 406 H640 Q600 406 600 446 V668 A88 88 0 0 1 424 668 V446 Q424 406 384 406 H297 A85 85 0 0 1 297 236 Z" transform="translate(0 60)" fill="#3a0f5e" opacity=".5" filter="url(#b30)"/>
+<path d="M297 236 H727 A85 85 0 0 1 727 406 H640 Q600 406 600 446 V668 A88 88 0 0 1 424 668 V446 Q424 406 384 406 H297 A85 85 0 0 1 297 236 Z" fill="url(#liq)" stroke="url(#rim)" stroke-width="6"/>
+<path d="M262 300 C270 275 300 268 340 268 L470 268" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".9"/>
+<path d="M468 330 L468 640" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".6"/>
+<circle cx="760" cy="760" r="14" fill="#fff" opacity=".85"/><circle cx="810" cy="700" r="7" fill="#fff" opacity=".6"/>
+</g>
+</svg>

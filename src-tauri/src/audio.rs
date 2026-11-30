@@ -1,0 +1,180 @@
+//! The audio thread. It owns the output device and the loaded sound pack, and plays a sound
+//! for every key press. Nothing else touches audio, so a slow UI can never make typing laggy.
+
+use std::{
+    collections::HashSet,
+    sync::{atomic::Ordering, mpsc::{Receiver, RecvTimeoutError}, Arc},
+    thread,
+    time::Duration,
+};
+
+use rodio::{buffer::SamplesBuffer, OutputStream, OutputStreamHandle, Source};
+use tauri::{AppHandle, Emitter, Manager};
+use thock_core::{
+    keymap,
+    pack::{self, Pack, Sound},
+    rng::Rng,
+};
+
+use crate::state::{lock, set_enabled, AppState, AudioMsg, Input};
+
+/// Ctrl + Alt + Shift + T switches the sound on and off.
+pub const HOTKEY_LABEL: &str = "Ctrl + Alt + Shift + T";
+
+pub fn spawn(rx: Receiver<AudioMsg>, app: AppHandle) {
+    let spawned = thread::Builder::new().name("thock-audio".into()).spawn(move || {
+        let mut engine = Engine::new(app);
+        loop {
+            match rx.recv_timeout(Duration::from_secs(10)) {
+                Ok(msg) => engine.handle(msg),
+                Err(RecvTimeoutError::Timeout) => engine.on_idle(),
+                Err(RecvTimeoutError::Disconnected) => break,
+            }
+        }
+    });
+    if let Err(e) = spawned {
+        eprintln!("thock: could not start the audio thread: {e}");
+    }
+}
+
+struct Engine {
+    app: AppHandle,
+    /// The stream must stay alive as long as we want to play; the handle starts sounds.
+    output: Option<(OutputStream, OutputStreamHandle)>,
+    pack: Option<Pack>,
+    enabled: bool,
+    volume: f32,
+    pitch_variation: f32,
+    rng: Rng,
+    pressed: HashSet<&'static str>,
+    refreshed_since_key: bool,
+}
+
+fn open_output() -> Option<(OutputStream, OutputStreamHandle)> {
+    OutputStream::try_default().ok()
+}
+
+impl Engine {
+    fn new(app: AppHandle) -> Self {
+        let state = app.state::<AppState>();
+        let (enabled, volume, pitch_variation) = {
+            let s = lock(&state.settings);
+            (s.enabled, s.volume, s.pitch_variation)
+        };
+        Engine {
+            app,
+            output: open_output(),
+            pack: None,
+            enabled,
+            volume,
+            pitch_variation,
+            rng: Rng::from_time(),
+            pressed: HashSet::new(),
+            refreshed_since_key: false,
+        }
+    }
+
+    fn handle(&mut self, msg: AudioMsg) {
+        match msg {
+            AudioMsg::Input(input) => self.on_input(input),
+            AudioMsg::LoadPack { dir, builtin } => match pack::load(&dir, builtin) {
+                Ok(p) => self.pack = Some(p),
+                Err(e) => {
+                    eprintln!("thock: {e}");
+                    let _ = self.app.emit("pack-error", e);
+                }
+            },
+            AudioMsg::SetVolume(v) => self.volume = v.clamp(0.0, 1.0),
+            AudioMsg::SetPitch(v) => self.pitch_variation = v.clamp(0.0, 1.0),
+            AudioMsg::SetEnabled(e) => self.enabled = e,
+            AudioMsg::Preview => self.preview(),
+            AudioMsg::PreviewKey(code) => self.preview_key(&code),
+        }
+    }
+
+    /// If nothing was typed for a while, reopen the output device. That way, after you
+    /// switch headphones or a Bluetooth device, the next key press plays on the new device.
+    fn on_idle(&mut self) {
+        if !self.refreshed_since_key {
+            self.output = open_output();
+            self.refreshed_since_key = true;
+        }
+    }
+
+    fn on_input(&mut self, input: Input) {
+        if !input.down {
+            self.pressed.remove(input.code);
+            return;
+        }
+        // holding a key down repeats "down" events; only the first one should click
+        if !self.pressed.insert(input.code) {
+            return;
+        }
+        self.refreshed_since_key = false;
+
+        if input.code == "KeyT" && self.modifiers_for_hotkey() {
+            set_enabled(&self.app, !self.enabled);
+            return;
+        }
+        if !self.enabled {
+            return;
+        }
+        self.play_key(input.code);
+
+        // the settings window shows the pressed key; skip the work while it is closed
+        let state = self.app.state::<AppState>();
+        if state.window_visible.load(Ordering::Relaxed) {
+            let _ = self.app.emit("keypress", keymap::label(input.code));
+        }
+    }
+
+    fn modifiers_for_hotkey(&self) -> bool {
+        let any = |a: &str, b: &str| self.pressed.contains(a) || self.pressed.contains(b);
+        any("ControlLeft", "ControlRight") && any("AltLeft", "AltRight") && any("ShiftLeft", "ShiftRight")
+    }
+
+    fn play_key(&mut self, code: &str) {
+        let Some(pack) = &self.pack else { return };
+        let which = self.rng.next_u32();
+        let Some(sound) = pack.pick(code, which).cloned() else { return };
+        let gain = thock_core::gain(self.volume, pack.info.recommended_volume);
+        let speed = thock_core::pitch_factor(self.pitch_variation, self.rng.next_f32());
+        self.play(sound, gain, speed);
+    }
+
+    fn play(&mut self, sound: Arc<Sound>, gain: f32, speed: f32) {
+        if self.output.is_none() {
+            self.output = open_output();
+        }
+        let Some((_, handle)) = &self.output else { return };
+        // gain and a soft limiter in one pass: very loud settings bend instead of crackling
+        let samples: Vec<f32> = sound.samples.iter().map(|&x| thock_core::soft_clip(x * gain)).collect();
+        let source = SamplesBuffer::<f32>::new(sound.channels, sound.sample_rate, samples).speed(speed);
+        if handle.play_raw(source).is_err() {
+            // the device went away; open a new one on the next key
+            self.output = None;
+        }
+    }
+
+    /// Plays the sound of a single key once (for the custom sound editor).
+    fn preview_key(&mut self, code: &str) {
+        let Some(pack) = &self.pack else { return };
+        let which = self.rng.next_u32();
+        let Some(sound) = pack.pick(code, which).cloned() else { return };
+        let gain = thock_core::gain(self.volume.max(0.15), pack.info.recommended_volume);
+        self.play(sound, gain, 1.0);
+    }
+
+    /// A short typing demo for the "Test sound" button, played even while the sound is off.
+    fn preview(&mut self) {
+        for code in ["KeyT", "KeyH", "KeyO", "KeyC", "KeyK", "Space"] {
+            let Some(pack) = &self.pack else { return };
+            let which = self.rng.next_u32();
+            let Some(sound) = pack.pick(code, which).cloned() else { return };
+            let gain = thock_core::gain(self.volume.max(0.15), pack.info.recommended_volume);
+            let speed = thock_core::pitch_factor(self.pitch_variation, self.rng.next_f32());
+            self.play(sound, gain, speed);
+            thread::sleep(Duration::from_millis(95));
+        }
+    }
+}
