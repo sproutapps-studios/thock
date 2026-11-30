@@ -16,9 +16,7 @@ jobs:
         include:
           - platform: windows-latest
             args: ""
-          # macOS is not tested yet; remove this entry if it fails and ship Windows only
-          - platform: macos-latest
-            args: "--target universal-apple-darwin"
+          # macOS follows once it has been tested.
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
@@ -28,8 +26,6 @@ jobs:
           node-version: lts/*
 
       - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
 
       - uses: swatinem/rust-cache@v2
 
