@@ -90,11 +90,6 @@ function render() {
   $("volume-out").textContent = `${volume.value}%`;
   setSliderFill(volume);
 
-  const pitch = $("pitch");
-  pitch.value = pct(s.pitch_variation);
-  $("pitch-out").textContent = `${pitch.value}%`;
-  setSliderFill(pitch);
-
   $("login").setAttribute("aria-checked", String(s.launch_at_login));
   renderPacks();
 }
@@ -155,7 +150,6 @@ function bind() {
 
   for (const [id, out, cmd, key, arg] of [
     ["volume", "volume-out", "set_volume", "volume", "volume"],
-    ["pitch", "pitch-out", "set_pitch", "pitch_variation", "pitch"],
   ]) {
     const el = $(id);
     el.addEventListener("input", () => {
@@ -180,6 +174,13 @@ function bind() {
   });
 
   $("test").addEventListener("click", () => invoke("preview"));
+  $("pitch-open").addEventListener("click", async () => {
+    try {
+      await invoke("open_pitch_window");
+    } catch (e) {
+      toast(`Could not open the key pitch window: ${e}`);
+    }
+  });
   $("folder").addEventListener("click", async () => {
     try {
       await invoke("open_packs_folder");

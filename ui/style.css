@@ -213,3 +213,10 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; bo
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* "Key pitch" row in the popover */
+.row-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 12px; border-radius: 10px; background: var(--card); text-align: left; transition: background .15s; }
+.row-btn:hover { background: var(--card-hover); }
+.row-text { display: flex; flex-direction: column; gap: 2px; }
+.row-text small { color: var(--muted); font-size: 11.5px; }
+.row-btn svg { width: 18px; height: 18px; color: var(--muted); flex: none; }

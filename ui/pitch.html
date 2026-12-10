@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thock - Key pitch</title>
+<link rel="stylesheet" href="pitch.css">
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <div class="seg" id="seg-type" role="radiogroup" aria-label="Layout type">
+      <button data-v="ansi" role="radio">ANSI</button>
+      <button data-v="iso" role="radio">ISO</button>
+    </div>
+    <div class="seg" id="seg-size" role="radiogroup" aria-label="Keyboard size">
+      <button data-v="60" role="radio">60%</button>
+      <button data-v="75" role="radio">75%</button>
+      <button data-v="80" role="radio">80%</button>
+      <button data-v="100" role="radio">100%</button>
+    </div>
+    <p class="hint">Click a key to hear it. <b>Drag</b> one key onto another to copy its pitch. <b>Ctrl+click</b> selects several.</p>
+  </header>
+
+  <section id="board" class="board" aria-label="Keyboard"></section>
+
+  <footer class="panel">
+    <div class="sel">
+      <span class="sel-label" id="sel-name">No key selected</span>
+      <span class="sel-sub" id="sel-sub">Click a key on the keyboard</span>
+    </div>
+    <label class="slider">
+      <span class="slider-head"><span>Pitch</span><output id="st-out">0 st</output></span>
+      <input id="st" type="range" min="-12" max="12" step="0.5" value="0" disabled>
+    </label>
+    <div class="btns">
+      <button id="btn-play" class="btn" disabled>Play</button>
+      <button id="btn-reset" class="btn" disabled>Reset key</button>
+      <button id="btn-all" class="btn" disabled>Set all keys to this</button>
+      <button id="btn-reset-all" class="btn danger">Reset all</button>
+    </div>
+    <label class="slider small">
+      <span class="slider-head"><span>Random variation</span><output id="var-out">35%</output></span>
+      <input id="var" type="range" min="0" max="100" value="35">
+    </label>
+  </footer>
+  <div id="chip" class="chip" hidden></div>
+  <div id="toast" class="toast" role="status"></div>
+</main>
+<script src="dev-mock.js"></script>
+<script src="layouts.js"></script>
+<script src="pitch.js"></script>
+</body>
+</html>

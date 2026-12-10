@@ -15,6 +15,16 @@ pub fn pitch_factor(variation: f32, r: f32) -> f32 {
     1.0 + (r.clamp(0.0, 1.0) * 2.0 - 1.0) * v * 0.12
 }
 
+/// Highest per-key pitch shift in either direction, in semitones (+-12 = one octave).
+pub const MAX_KEY_SEMITONES: f32 = 12.0;
+
+/// Playback speed for a per-key pitch given in semitones (0 = unchanged, +12 = twice as fast).
+/// Like a tape: higher pitch also means a slightly shorter click.
+pub fn semitone_factor(semitones: f32) -> f32 {
+    let st = if semitones.is_finite() { semitones.clamp(-MAX_KEY_SEMITONES, MAX_KEY_SEMITONES) } else { 0.0 };
+    2f32.powf(st / 12.0)
+}
+
 /// How much louder the slider's top position is than the pack's own level (about +12 dB).
 /// The extra headroom is for people whose own keyboard is loud; loud peaks go through
 /// `soft_clip`, so it gets loud without turning into harsh crackling.
@@ -54,6 +64,20 @@ mod tests {
         assert!((pitch_factor(1.0, 0.0) - 0.88).abs() < 1e-6);
         assert!((pitch_factor(1.0, 1.0) - 1.12).abs() < 1e-6);
         assert!((pitch_factor(1.0, 0.5) - 1.0).abs() < 1e-6);
+    }
+
+    #[test]
+    fn semitones_double_and_halve() {
+        assert_eq!(semitone_factor(0.0), 1.0);
+        assert!((semitone_factor(12.0) - 2.0).abs() < 1e-6);
+        assert!((semitone_factor(-12.0) - 0.5).abs() < 1e-6);
+        assert!((semitone_factor(1.0) - 1.059_463).abs() < 1e-5);
+    }
+
+    #[test]
+    fn semitones_are_clamped_and_safe() {
+        assert!((semitone_factor(99.0) - 2.0).abs() < 1e-6);
+        assert_eq!(semitone_factor(f32::NAN), 1.0);
     }
 
     #[test]

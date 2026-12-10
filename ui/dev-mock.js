@@ -3,7 +3,7 @@
 (function () {
   if (window.__TAURI__) return;
   const state = {
-    settings: { enabled: true, volume: 0.7, pitch_variation: 0.35, pack_id: "thocky-deep", launch_at_login: false },
+    settings: { enabled: true, volume: 0.7, pitch_variation: 0.35, pack_id: "thocky-deep", launch_at_login: false, key_pitch: {} },
     packs: [
       { id: "cherry-mx-blue-clicky", name: "Cherry MX Blue (Clicky)", tags: ["Cherry MX", "Blue", "Clicky"], builtin: true },
       { id: "cherry-mx-brown-tactile", name: "Cherry MX Brown (Tactile)", tags: ["Cherry MX", "Brown"], builtin: true },
@@ -30,6 +30,10 @@
         if (cmd === "set_enabled") state.settings.enabled = args.enabled;
         if (cmd === "set_volume") state.settings.volume = args.volume;
         if (cmd === "set_pitch") state.settings.pitch_variation = args.pitch;
+        if (cmd === "set_key_pitch") { (window.__calls = window.__calls || []).push([cmd, args]); if (args.semitones) state.settings.key_pitch[args.code] = args.semitones; else delete state.settings.key_pitch[args.code]; }
+        if (cmd === "set_key_pitches") { (window.__calls = window.__calls || []).push([cmd, args]); state.settings.key_pitch = args.pitches; }
+        if (cmd === "preview_key") (window.__calls = window.__calls || []).push([cmd, args]);
+        if (cmd === "open_pitch_window") { (window.__calls = window.__calls || []).push([cmd, args]); }
         if (cmd === "set_pack") state.settings.pack_id = args.id;
         if (cmd === "set_launch_at_login") state.settings.launch_at_login = args.enabled;
         if (cmd === "custom_status") return JSON.parse(JSON.stringify(custom));

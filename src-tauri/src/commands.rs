@@ -62,6 +62,64 @@ pub fn set_pitch(state: State<'_, AppState>, pitch: f32) {
     state.save();
 }
 
+/// Pitch of one key in semitones. 0 removes the entry (the key goes back to normal).
+#[tauri::command]
+pub fn set_key_pitch(state: State<'_, AppState>, code: String, semitones: f32) {
+    let map = {
+        let mut s = lock(&state.settings);
+        if semitones.is_finite() && semitones != 0.0 {
+            s.key_pitch.insert(code, semitones);
+        } else {
+            s.key_pitch.remove(&code);
+        }
+        let cleaned = s.clone().clamped();
+        s.key_pitch = cleaned.key_pitch;
+        s.key_pitch.clone()
+    };
+    let _ = state.tx.send(AudioMsg::SetKeyPitch(map));
+    state.save();
+}
+
+/// Replaces all per-key pitches at once ("set all keys", "reset all").
+#[tauri::command]
+pub fn set_key_pitches(state: State<'_, AppState>, pitches: std::collections::BTreeMap<String, f32>) {
+    let map = {
+        let mut s = lock(&state.settings);
+        s.key_pitch = pitches;
+        let cleaned = s.clone().clamped();
+        s.key_pitch = cleaned.key_pitch;
+        s.key_pitch.clone()
+    };
+    let _ = state.tx.send(AudioMsg::SetKeyPitch(map));
+    state.save();
+}
+
+/// Plays one key's sound with its pitch (used when you click or drop onto a key in the editor).
+#[tauri::command]
+pub fn preview_key(state: State<'_, AppState>, code: String) {
+    let _ = state.tx.send(AudioMsg::PreviewKey(code));
+}
+
+/// Opens (or brings up) the key pitch window: a keyboard where pitch can be dragged between keys.
+#[tauri::command]
+pub fn open_pitch_window(app: AppHandle) -> Result<(), String> {
+    use tauri::{Manager, WebviewUrl, WebviewWindowBuilder};
+    if let Some(win) = app.get_webview_window("pitch") {
+        let _ = win.show();
+        let _ = win.set_focus();
+        return Ok(());
+    }
+    WebviewWindowBuilder::new(&app, "pitch", WebviewUrl::App("pitch.html".into()))
+        .title("Thock - Key pitch")
+        .inner_size(1000.0, 640.0)
+        .min_inner_size(760.0, 520.0)
+        .resizable(true)
+        .center()
+        .build()
+        .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
 #[tauri::command]
 pub fn set_pack(state: State<'_, AppState>, id: String) -> Result<(), String> {
     if !lock(&state.packs).iter().any(|p| p.id == id) {

@@ -28,6 +28,8 @@ pub enum AudioMsg {
     LoadPack { dir: PathBuf, builtin: bool },
     SetVolume(f32),
     SetPitch(f32),
+    /// pitch of single keys in semitones (replaces the whole table)
+    SetKeyPitch(std::collections::BTreeMap<String, f32>),
     SetEnabled(bool),
     Preview,
     /// play the sound of one key (used by the custom sound editor)

@@ -45,6 +45,8 @@ struct Engine {
     enabled: bool,
     volume: f32,
     pitch_variation: f32,
+    /// pitch of single keys in semitones
+    key_pitch: std::collections::BTreeMap<String, f32>,
     rng: Rng,
     pressed: HashSet<&'static str>,
     refreshed_since_key: bool,
@@ -57,9 +59,9 @@ fn open_output() -> Option<(OutputStream, OutputStreamHandle)> {
 impl Engine {
     fn new(app: AppHandle) -> Self {
         let state = app.state::<AppState>();
-        let (enabled, volume, pitch_variation) = {
+        let (enabled, volume, pitch_variation, key_pitch) = {
             let s = lock(&state.settings);
-            (s.enabled, s.volume, s.pitch_variation)
+            (s.enabled, s.volume, s.pitch_variation, s.key_pitch.clone())
         };
         Engine {
             app,
@@ -68,6 +70,7 @@ impl Engine {
             enabled,
             volume,
             pitch_variation,
+            key_pitch,
             rng: Rng::from_time(),
             pressed: HashSet::new(),
             refreshed_since_key: false,
@@ -86,6 +89,7 @@ impl Engine {
             },
             AudioMsg::SetVolume(v) => self.volume = v.clamp(0.0, 1.0),
             AudioMsg::SetPitch(v) => self.pitch_variation = v.clamp(0.0, 1.0),
+            AudioMsg::SetKeyPitch(map) => self.key_pitch = map,
             AudioMsg::SetEnabled(e) => self.enabled = e,
             AudioMsg::Preview => self.preview(),
             AudioMsg::PreviewKey(code) => self.preview_key(&code),
@@ -138,8 +142,13 @@ impl Engine {
         let which = self.rng.next_u32();
         let Some(sound) = pack.pick(code, which).cloned() else { return };
         let gain = thock_core::gain(self.volume, pack.info.recommended_volume);
-        let speed = thock_core::pitch_factor(self.pitch_variation, self.rng.next_f32());
+        let speed = self.key_speed(code) * thock_core::pitch_factor(self.pitch_variation, self.rng.next_f32());
         self.play(sound, gain, speed);
+    }
+
+    /// Playback speed from the pitch the user set for this key (1.0 when none was set).
+    fn key_speed(&self, code: &str) -> f32 {
+        thock_core::semitone_factor(self.key_pitch.get(code).copied().unwrap_or(0.0))
     }
 
     fn play(&mut self, sound: Arc<Sound>, gain: f32, speed: f32) {
@@ -162,7 +171,8 @@ impl Engine {
         let which = self.rng.next_u32();
         let Some(sound) = pack.pick(code, which).cloned() else { return };
         let gain = thock_core::gain(self.volume.max(0.15), pack.info.recommended_volume);
-        self.play(sound, gain, 1.0);
+        let speed = self.key_speed(code);
+        self.play(sound, gain, speed);
     }
 
     /// A short typing demo for the "Test sound" button, played even while the sound is off.
@@ -172,7 +182,7 @@ impl Engine {
             let which = self.rng.next_u32();
             let Some(sound) = pack.pick(code, which).cloned() else { return };
             let gain = thock_core::gain(self.volume.max(0.15), pack.info.recommended_volume);
-            let speed = thock_core::pitch_factor(self.pitch_variation, self.rng.next_f32());
+            let speed = self.key_speed(code) * thock_core::pitch_factor(self.pitch_variation, self.rng.next_f32());
             self.play(sound, gain, speed);
             thread::sleep(Duration::from_millis(95));
         }
