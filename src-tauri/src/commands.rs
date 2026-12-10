@@ -101,8 +101,9 @@ pub fn preview_key(state: State<'_, AppState>, code: String) {
 }
 
 /// Opens (or brings up) the key pitch window: a keyboard where pitch can be dragged between keys.
+/// Must be async: building a window inside a sync command deadlocks the event loop on Windows.
 #[tauri::command]
-pub fn open_pitch_window(app: AppHandle) -> Result<(), String> {
+pub async fn open_pitch_window(app: AppHandle) -> Result<(), String> {
     use tauri::{Manager, WebviewUrl, WebviewWindowBuilder};
     if let Some(win) = app.get_webview_window("pitch") {
         let _ = win.show();
