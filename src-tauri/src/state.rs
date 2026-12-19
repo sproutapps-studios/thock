@@ -30,6 +30,8 @@ pub enum AudioMsg {
     SetPitch(f32),
     /// pitch of single keys in semitones (replaces the whole table)
     SetKeyPitch(std::collections::BTreeMap<String, f32>),
+    /// which recording each key plays, per pack (replaces the whole table)
+    SetKeySound(std::collections::BTreeMap<String, std::collections::BTreeMap<String, String>>),
     SetEnabled(bool),
     Preview,
     /// play the sound of one key (used by the custom sound editor)

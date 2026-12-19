@@ -52,6 +52,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .key.up { background: rgb(47 216 115 / var(--t, .2)); border-color: rgb(47 216 115 / .55); }
 .key.down { background: rgb(255 255 255 / var(--t, .1)); border-color: rgb(255 255 255 / .28); }
 .key.drag-src { opacity: .4; }
+.key.snd::after { content: ""; position: absolute; top: 4px; right: 4px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 .key.drop { border-color: var(--accent); background: rgb(47 216 115 / .28); transform: scale(1.06); z-index: 2; }
 .key.flash { animation: flash .45s var(--ease); }
 @keyframes flash { 0% { transform: scale(1.12); } 100% { transform: scale(1); } }

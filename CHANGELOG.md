@@ -2,6 +2,20 @@
 
 All notable changes to Thock are listed here.
 
+## 0.3.0 - Key sounds
+
+### Added
+- Copy a key's sound: dragging one key onto another now copies its sound as well as its pitch, so any key can sound like Space, Enter or any other key.
+- Keys that play another key's sound show a small green dot; hover a key to see whose sound it plays.
+- "Set all keys to this" gives every key the selected key's sound and pitch.
+- Copied sounds are saved per sound pack, so each pack keeps its own setup.
+
+### Changed
+- Reset key and Reset all also bring back each key's own sound.
+
+### Fixed
+- Opening the Key pitch window could freeze the app on Windows.
+
 ## 0.2.0 - Key pitch
 
 ### Added

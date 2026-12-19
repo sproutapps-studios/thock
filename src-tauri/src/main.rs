@@ -103,6 +103,7 @@ fn main() {
             commands::set_pitch,
             commands::set_key_pitch,
             commands::set_key_pitches,
+            commands::set_key_sounds,
             commands::preview_key,
             commands::open_pitch_window,
             commands::set_pack,

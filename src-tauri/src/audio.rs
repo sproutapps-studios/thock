@@ -47,9 +47,24 @@ struct Engine {
     pitch_variation: f32,
     /// pitch of single keys in semitones
     key_pitch: std::collections::BTreeMap<String, f32>,
+    /// which recording a key plays, per pack (pack id -> target -> source)
+    key_sound: std::collections::BTreeMap<String, std::collections::BTreeMap<String, String>>,
     rng: Rng,
     pressed: HashSet<&'static str>,
     refreshed_since_key: bool,
+}
+
+/// The key whose recording `code` plays: itself, unless another key's sound was dragged onto it.
+fn sound_source<'a>(
+    key_sound: &'a std::collections::BTreeMap<String, std::collections::BTreeMap<String, String>>,
+    pack: &Pack,
+    code: &'a str,
+) -> &'a str {
+    key_sound
+        .get(&pack.info.id)
+        .and_then(|m| m.get(code))
+        .map(String::as_str)
+        .unwrap_or(code)
 }
 
 fn open_output() -> Option<(OutputStream, OutputStreamHandle)> {
@@ -59,9 +74,9 @@ fn open_output() -> Option<(OutputStream, OutputStreamHandle)> {
 impl Engine {
     fn new(app: AppHandle) -> Self {
         let state = app.state::<AppState>();
-        let (enabled, volume, pitch_variation, key_pitch) = {
+        let (enabled, volume, pitch_variation, key_pitch, key_sound) = {
             let s = lock(&state.settings);
-            (s.enabled, s.volume, s.pitch_variation, s.key_pitch.clone())
+            (s.enabled, s.volume, s.pitch_variation, s.key_pitch.clone(), s.key_sound.clone())
         };
         Engine {
             app,
@@ -71,6 +86,7 @@ impl Engine {
             volume,
             pitch_variation,
             key_pitch,
+            key_sound,
             rng: Rng::from_time(),
             pressed: HashSet::new(),
             refreshed_since_key: false,
@@ -90,6 +106,7 @@ impl Engine {
             AudioMsg::SetVolume(v) => self.volume = v.clamp(0.0, 1.0),
             AudioMsg::SetPitch(v) => self.pitch_variation = v.clamp(0.0, 1.0),
             AudioMsg::SetKeyPitch(map) => self.key_pitch = map,
+            AudioMsg::SetKeySound(map) => self.key_sound = map,
             AudioMsg::SetEnabled(e) => self.enabled = e,
             AudioMsg::Preview => self.preview(),
             AudioMsg::PreviewKey(code) => self.preview_key(&code),
@@ -140,7 +157,7 @@ impl Engine {
     fn play_key(&mut self, code: &str) {
         let Some(pack) = &self.pack else { return };
         let which = self.rng.next_u32();
-        let Some(sound) = pack.pick(code, which).cloned() else { return };
+        let Some(sound) = pack.pick(sound_source(&self.key_sound, pack, code), which).cloned() else { return };
         let gain = thock_core::gain(self.volume, pack.info.recommended_volume);
         let speed = self.key_speed(code) * thock_core::pitch_factor(self.pitch_variation, self.rng.next_f32());
         self.play(sound, gain, speed);
@@ -169,7 +186,7 @@ impl Engine {
     fn preview_key(&mut self, code: &str) {
         let Some(pack) = &self.pack else { return };
         let which = self.rng.next_u32();
-        let Some(sound) = pack.pick(code, which).cloned() else { return };
+        let Some(sound) = pack.pick(sound_source(&self.key_sound, pack, code), which).cloned() else { return };
         let gain = thock_core::gain(self.volume.max(0.15), pack.info.recommended_volume);
         let speed = self.key_speed(code);
         self.play(sound, gain, speed);
@@ -180,7 +197,7 @@ impl Engine {
         for code in ["KeyT", "KeyH", "KeyO", "KeyC", "KeyK", "Space"] {
             let Some(pack) = &self.pack else { return };
             let which = self.rng.next_u32();
-            let Some(sound) = pack.pick(code, which).cloned() else { return };
+            let Some(sound) = pack.pick(sound_source(&self.key_sound, pack, code), which).cloned() else { return };
             let gain = thock_core::gain(self.volume.max(0.15), pack.info.recommended_volume);
             let speed = self.key_speed(code) * thock_core::pitch_factor(self.pitch_variation, self.rng.next_f32());
             self.play(sound, gain, speed);

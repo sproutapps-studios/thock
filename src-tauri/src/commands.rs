@@ -21,6 +21,8 @@ pub struct StateDto {
     vibrancy: bool,
     hotkey: &'static str,
     user_packs_dir: String,
+    /// id of the pack that is actually playing (the key pitch window keys its sounds by it)
+    current_pack_id: Option<String>,
 }
 
 #[tauri::command]
@@ -38,6 +40,7 @@ pub fn get_state(app: AppHandle, state: State<'_, AppState>) -> StateDto {
         vibrancy: state.vibrancy.load(std::sync::atomic::Ordering::Relaxed),
         hotkey: HOTKEY_LABEL,
         user_packs_dir: state.user_dir.display().to_string(),
+        current_pack_id: state.current_pack().map(|p| p.id),
     }
 }
 
@@ -91,6 +94,22 @@ pub fn set_key_pitches(state: State<'_, AppState>, pitches: std::collections::BT
         s.key_pitch.clone()
     };
     let _ = state.tx.send(AudioMsg::SetKeyPitch(map));
+    state.save();
+}
+
+/// Which recording each key plays in the current sound pack (target key -> source key).
+/// Replaces the whole table for that pack; keys that are not listed play their own recording.
+#[tauri::command]
+pub fn set_key_sounds(state: State<'_, AppState>, sounds: std::collections::BTreeMap<String, String>) {
+    let Some(pack_id) = state.current_pack().map(|p| p.id) else { return };
+    let map = {
+        let mut s = lock(&state.settings);
+        s.key_sound.insert(pack_id, sounds);
+        let cleaned = s.clone().clamped();
+        s.key_sound = cleaned.key_sound;
+        s.key_sound.clone()
+    };
+    let _ = state.tx.send(AudioMsg::SetKeySound(map));
     state.save();
 }
 

@@ -1,6 +1,6 @@
 "use strict";
 /* Key pitch editor: a keyboard on which every key can get its own pitch.
-   Drag one key onto another to copy its pitch; Ctrl+click selects several keys. */
+   Drag one key onto another to copy its sound and pitch; Ctrl+click selects several keys. */
 (() => {
   const tauri = window.__TAURI__;
   const invoke = (cmd, args) => tauri.core.invoke(cmd, args);
@@ -8,6 +8,7 @@
   const MAX = 12;
 
   let pitch = {};            // code -> semitones (only keys that are not 0)
+  let sounds = {};           // code -> code whose recording it plays (current pack only)
   let selected = new Set();  // selected key codes
   let type = "iso", size = "100";
   try {
@@ -16,6 +17,8 @@
   } catch (_) { /* storage can be unavailable; the defaults are fine */ }
 
   const get = (code) => pitch[code] || 0;
+  const src = (code) => sounds[code] || code;
+  const label = (c) => thockLayouts.label(c) || (c === "Space" ? "Space" : c);
   const fmt = (st) => (st > 0 ? "+" : st < 0 ? "−" : "") + Math.abs(st).toString().replace(/\.0$/, "");
   const keyEls = (code) => document.querySelectorAll(`.key[data-code="${code}"]`);
 
@@ -67,6 +70,8 @@
       el.classList.toggle("up", st > 0);
       el.classList.toggle("down", st < 0);
       el.classList.toggle("sel", selected.has(code));
+      el.classList.toggle("snd", !!sounds[code]);
+      if (!el.classList.contains("dead")) el.title = sounds[code] ? `Sounds like ${label(sounds[code])}` : "";
       el.style.setProperty("--t", String(0.1 + (Math.abs(st) / MAX) * 0.5));
       const pv = el.querySelector(".pv");
       if (pv) pv.textContent = st ? fmt(st) : "";
@@ -91,11 +96,15 @@
       $("st-out").textContent = "0 st";
       return;
     }
-    const label = (c) => thockLayouts.label(c) || (c === "Space" ? "Space" : c);
     $("sel-name").textContent = codes.length === 1 ? label(codes[0]) : `${codes.length} keys`;
     const values = codes.map(get);
     const same = values.every((v) => v === values[0]);
-    $("sel-sub").textContent = codes.length === 1 ? (get(codes[0]) ? "Custom pitch" : "Normal pitch") : (same ? "Same pitch" : "Different pitches");
+    if (codes.length === 1) {
+      const c = codes[0];
+      $("sel-sub").textContent = (get(c) ? "Custom pitch" : "Normal pitch") + (sounds[c] ? `, sound of ${label(sounds[c])}` : "");
+    } else {
+      $("sel-sub").textContent = same ? "Same pitch" : "Different pitches";
+    }
     slider.value = same ? values[0] : 0;
     $("st-out").textContent = same ? `${fmt(values[0]) || "0"} st` : "mixed";
   }
@@ -109,6 +118,12 @@
   }
 
   function play(code) { invoke("preview_key", { code }); }
+
+  /* ---------- changing sound (which recording a key plays) ---------- */
+  function setSound(code, from) {
+    if (!from || from === code) delete sounds[code]; else sounds[code] = from;
+  }
+  const saveSounds = () => invoke("set_key_sounds", { sounds });
 
   function select(code, additive) {
     if (additive) {
@@ -155,7 +170,7 @@
       document.body.style.cursor = "grabbing";
     }
     const chip = $("chip");
-    chip.textContent = `${thockLayouts.label(drag.code) || drag.code}: ${fmt(get(drag.code)) || "0"} st`;
+    chip.textContent = `${label(drag.code)}: ${fmt(get(drag.code)) || "0"} st`;
     chip.style.left = `${e.clientX}px`;
     chip.style.top = `${e.clientY}px`;
     const over = keyAt(e.clientX, e.clientY);
@@ -184,14 +199,17 @@
     }
     if (!d.target) return;
     const value = get(d.code);
+    const from = src(d.code); // a key that itself borrows a sound passes on the original
     const group = selected.size > 1 && selected.has(d.target) ? [...selected] : [d.target];
-    for (const c of group) { setPitch(c, value); flash(c); }
+    for (const c of group) { setSound(c, from); setPitch(c, value); flash(c); }
+    saveSounds();
     select(d.target, false);
     if (group.length > 1) selected = new Set(group);
     updatePanel();
     for (const c of layout.keys.map((k) => k.code)) paintKey(c);
     play(d.target);
-    toast(group.length > 1 ? `Copied ${fmt(value) || "0"} st to ${group.length} keys` : `Copied ${fmt(value) || "0"} st`);
+    const what = `sound of ${label(d.code)}` + (value ? `, ${fmt(value)} st` : "");
+    toast(group.length > 1 ? `Copied ${what} to ${group.length} keys` : `Copied ${what}`);
   });
 
   /* ---------- panel controls ---------- */
@@ -204,22 +222,36 @@
   st.addEventListener("change", () => { const c = [...selected][0]; if (c) play(c); }); // let go -> hear it
 
   $("btn-play").addEventListener("click", () => selected.forEach(play));
-  $("btn-reset").addEventListener("click", () => { selected.forEach((c) => setPitch(c, 0)); updatePanel(); });
+  $("btn-reset").addEventListener("click", () => {
+    selected.forEach((c) => { setSound(c, null); setPitch(c, 0); });
+    saveSounds();
+    updatePanel();
+  });
   $("btn-all").addEventListener("click", () => {
     const first = [...selected][0];
     if (!first) return;
     const value = get(first);
+    const from = src(first);
     const next = {};
-    if (value !== 0) for (const k of thockLayouts.layout("iso", "100").keys) if (!k.dead) next[k.code] = value;
+    const nextSounds = {};
+    for (const k of thockLayouts.layout("iso", "100").keys) {
+      if (k.dead) continue;
+      if (value !== 0) next[k.code] = value;
+      if (from !== k.code) nextSounds[k.code] = from;
+    }
     pitch = next;
+    sounds = nextSounds;
     invoke("set_key_pitches", { pitches: next });
+    saveSounds();
     refreshAll();
-    toast(value ? `All keys set to ${fmt(value)} st` : "All keys back to normal");
+    toast(`All keys set to the sound of ${label(first)}` + (value ? `, ${fmt(value)} st` : ""));
     play(first);
   });
   $("btn-reset-all").addEventListener("click", () => {
     pitch = {};
+    sounds = {};
     invoke("set_key_pitches", { pitches: {} });
+    saveSounds();
     refreshAll();
     toast("All keys back to normal");
   });
@@ -265,12 +297,22 @@
   }
 
   /* ---------- start ---------- */
+  async function loadState() {
+    const state = await invoke("get_state");
+    pitch = { ...(state.settings.key_pitch || {}) };
+    sounds = { ...((state.settings.key_sound || {})[state.current_pack_id] || {}) };
+    variation.value = Math.round(state.settings.pitch_variation * 100);
+    $("var-out").textContent = `${variation.value}%`;
+  }
+
+  // the sound pack may have changed in the popover: copied sounds belong to one pack
+  window.addEventListener("focus", () => {
+    loadState().then(() => { if (layout) refreshAll(); }).catch(() => {});
+  });
+
   (async function start() {
     try {
-      const state = await invoke("get_state");
-      pitch = { ...(state.settings.key_pitch || {}) };
-      variation.value = Math.round(state.settings.pitch_variation * 100);
-      $("var-out").textContent = `${variation.value}%`;
+      await loadState();
     } catch (e) {
       toast(`Could not load settings: ${e}`);
     }

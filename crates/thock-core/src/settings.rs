@@ -12,6 +12,10 @@ pub struct Settings {
     /// Pitch of single keys in semitones (browser-style key code -> -12..=12). Keys that are
     /// not listed play at their normal pitch.
     pub key_pitch: BTreeMap<String, f32>,
+    /// Which recording a key plays, per sound pack (pack id -> target key -> source key).
+    /// Set by dragging one key onto another in the key pitch window. Keys that are not
+    /// listed play their own recording.
+    pub key_sound: BTreeMap<String, BTreeMap<String, String>>,
     pub pack_id: String,
     pub launch_at_login: bool,
 }
@@ -23,6 +27,7 @@ impl Default for Settings {
             volume: 0.5,
             pitch_variation: 0.35,
             key_pitch: BTreeMap::new(),
+            key_sound: BTreeMap::new(),
             pack_id: "thocky-deep".to_string(),
             launch_at_login: false,
         }
@@ -43,6 +48,12 @@ impl Settings {
             *st = (*st * 2.0).round() / 2.0;
             !code.is_empty() && code.len() <= 32 && *st != 0.0
         });
+        // a key that "sounds like itself" is no change; empty packs are dropped
+        let ok = |c: &str| !c.is_empty() && c.len() <= 32;
+        for map in self.key_sound.values_mut() {
+            map.retain(|target, source| ok(target) && ok(source) && target != source);
+        }
+        self.key_sound.retain(|id, map| !id.is_empty() && !map.is_empty());
         self
     }
 
@@ -83,6 +94,7 @@ mod tests {
         let mut s = Settings { enabled: false, volume: 0.25, pitch_variation: 0.9, pack_id: "x".into(), launch_at_login: true, ..Settings::default() };
         s.key_pitch.insert("KeyA".into(), 3.0);
         s.key_pitch.insert("Space".into(), -2.5);
+        s.key_sound.entry("thocky-deep".into()).or_default().insert("KeyB".into(), "Space".into());
         s.save(&p).unwrap();
         assert_eq!(Settings::load(&p), s);
         let _ = fs::remove_file(&p);
@@ -113,6 +125,7 @@ mod tests {
         fs::write(&p, r#"{"enabled":true,"volume":0.4,"pitch_variation":0.2,"pack_id":"x","launch_at_login":false}"#).unwrap();
         let s = Settings::load(&p);
         assert!(s.key_pitch.is_empty());
+        assert!(s.key_sound.is_empty());
         assert_eq!(s.volume, 0.4);
         let _ = fs::remove_file(&p);
     }
@@ -128,5 +141,18 @@ mod tests {
         assert_eq!(s.key_pitch.get(""), None);
         assert_eq!(s.key_pitch.get("KeyD"), Some(&1.0));
         let _ = fs::remove_file(&p);
+    }
+
+    #[test]
+    fn key_sound_drops_self_mappings_and_empty_packs() {
+        let mut s = Settings::default();
+        let m = s.key_sound.entry("pack".into()).or_default();
+        m.insert("KeyA".into(), "KeyA".into());
+        m.insert("KeyB".into(), "Enter".into());
+        s.key_sound.entry("empty".into()).or_default().insert("KeyC".into(), "KeyC".into());
+        let s = s.clamped();
+        assert_eq!(s.key_sound.len(), 1);
+        assert_eq!(s.key_sound["pack"].len(), 1);
+        assert_eq!(s.key_sound["pack"]["KeyB"], "Enter");
     }
 }
