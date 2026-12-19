@@ -4349,7 +4349,7 @@ dependencies = [
 
 [[package]]
 name = "thock"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "rdev",
  "rodio",
@@ -4365,7 +4365,7 @@ dependencies = [
 
 [[package]]
 name = "thock-core"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "hound",
  "serde",

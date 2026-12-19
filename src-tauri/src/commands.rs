@@ -32,6 +32,9 @@ pub fn get_state(app: AppHandle, state: State<'_, AppState>) -> StateDto {
     if let Ok(on) = app.autolaunch().is_enabled() {
         settings.launch_at_login = on;
     }
+    // Before the struct literal: a lock taken inside it is held until the whole
+    // expression ends, and current_pack() locks settings and packs itself (deadlock).
+    let current_pack_id = state.current_pack().map(|p| p.id);
     StateDto {
         settings,
         packs: lock(&state.packs).clone(),
@@ -40,7 +43,7 @@ pub fn get_state(app: AppHandle, state: State<'_, AppState>) -> StateDto {
         vibrancy: state.vibrancy.load(std::sync::atomic::Ordering::Relaxed),
         hotkey: HOTKEY_LABEL,
         user_packs_dir: state.user_dir.display().to_string(),
-        current_pack_id: state.current_pack().map(|p| p.id),
+        current_pack_id,
     }
 }
 

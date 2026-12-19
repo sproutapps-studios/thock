@@ -1,6 +1,6 @@
 [package]
 name = "thock"
-version = "0.3.0"
+version = "0.3.1"
 description = "Mechanical keyboard sounds for your tray"
 edition = "2021"
 license = "MIT"

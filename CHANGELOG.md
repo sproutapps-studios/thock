@@ -2,6 +2,11 @@
 
 All notable changes to Thock are listed here.
 
+## 0.3.1
+
+### Fixed
+- Thock 0.3.0 froze right after starting, so the menu could not be opened.
+
 ## 0.3.0 - Key sounds
 
 ### Added
